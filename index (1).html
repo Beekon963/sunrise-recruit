@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サンライズ 採用サイト</title>
+<meta name="claude:search" content="サンライズ株式会社の応募者向け採用サイト。やりたいことがまだ決まっていない人が、合った仕事を通して一歩ずつ本当にやりたい仕事を見つけていく、という考え方を伝える。大きな英字見出しと日本語の小見出し、切り替わるピンクの朝焼けのキービジュアル、想い、代表メッセージ、仕事を知る、応募の流れ、よくある質問、会社情報を順に読める。白とピンク基調の企業リクルートサイトに近い。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* VOICE occasion: a corporate recruit site, airy and confident, like a Japanese company's RECRUIT WEBSITE
+   IDEA a sunrise told in chapters: each section opens with a big English word and a small Japanese label
+   PICTURE an inset rounded key visual that cycles three illustrated dawn scenes with a 01 / 03 counter
+   COLOUR white ground, berry ink #3a1230, magenta #d12f8c, pink #fd57bb, blush #fff1f8 fields
+   TYPE Outfit 800 for English display + Zen Kaku Gothic New 900 + Noto Sans JP text
+   LAYOUT laptop: slim header, big rounded KV with title bottom-left, then generous bands; phone: stacked, KV first */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170c14);
+--ink:light-dark(#3a1230,#fbe9f4);
+--mute:light-dark(#7a5a70,#d3b3c6);
+--line:light-dark(#f3dbe8,#3d2337);
+--card:light-dark(#fff,#21111d);
+--soft:light-dark(#fff1f8,#26131f);
+--acc:light-dark(#d12f8c,#ff73c6);
+--plum:light-dark(#8a1c62,#ffc2e4);
+--gold:#fd57bb;
+--s1:light-dark(#fff8fc,#2a1024);
+--s2:light-dark(#fdd3ec,#5a1f4a);
+--h1c:light-dark(#fbb3dc,#7a2a63);
+--h2c:light-dark(#f57ac0,#9b3479);
+--h3c:light-dark(#d12f8c,#c2408f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.9 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;font-weight:900;margin:0}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+.en{font-family:Outfit,"Zen Kaku Gothic New",sans-serif}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* header */
+.hd{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.hd .wrap{display:flex;align-items:center;gap:8px 24px;min-height:72px;flex-wrap:wrap;max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font:900 18px "Zen Kaku Gothic New",sans-serif;color:var(--plum)}
+.brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.brand small{display:block;font:700 11px/1 Outfit,sans-serif;letter-spacing:.12em;color:var(--acc);margin-top:3px}
+.hd nav{margin-left:auto;display:flex;gap:4px 22px;flex-wrap:wrap;align-items:center}
+.hd nav a{display:grid;line-height:1.2;padding:8px 0;font-size:13px;color:var(--mute)}
+.hd nav a b{font:700 15px Outfit,sans-serif;color:var(--ink);letter-spacing:.02em}
+.hd nav a:hover b{color:var(--acc)}
+.entry,.hd nav a.entry{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--acc);color:#fff;font:800 16px Outfit,sans-serif;letter-spacing:.06em;transition:transform .2s,background .2s}
+.entry:hover,.hd nav a.entry:hover{transform:translateY(-2px);background:var(--plum)}
+/* hero */
+.kv{padding:8px max(2vw,10px) 0}
+.kvbox{position:relative;border-radius:clamp(20px,3vw,40px);overflow:hidden;height:min(calc(100svh - 90px),820px);min-height:520px;background:var(--s1)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.06);transition:transform 7s linear}
+.slide.on svg{transform:scale(1)}
+.kvtxt{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(28px,6vw,80px);right:clamp(20px,5vw,72px);z-index:2;pointer-events:none}
+.kvtxt .big{display:block;font:800 clamp(44px,8.4vw,128px)/.95 Outfit,sans-serif;letter-spacing:-.03em;color:var(--plum)}
+.kvtxt .big span{color:var(--acc)}
+.kvtxt h1{margin-top:clamp(14px,2vw,24px);font-size:clamp(22px,2.8vw,36px);line-height:1.4;color:var(--ink)}
+.kvlab{position:absolute;right:clamp(16px,2.4vw,32px);top:50%;translate:0 -50%;writing-mode:vertical-rl;font:700 12px Outfit,sans-serif;letter-spacing:.3em;color:var(--plum);z-index:2}
+.kvctl{position:absolute;right:clamp(20px,5vw,72px);bottom:clamp(28px,6vw,80px);z-index:3;display:flex;align-items:center;gap:14px;font:700 14px Outfit,sans-serif;color:var(--plum)}
+.kvctl .bar{width:90px;height:2px;background:color-mix(in srgb,var(--plum) 25%,transparent);position:relative;overflow:hidden}
+.kvctl .bar i{position:absolute;inset:0;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+.kvctl .bar i.run{animation:prog 6s linear forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+.kvctl button{width:44px;height:44px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--plum) 35%,transparent);background:color-mix(in srgb,#fff 60%,transparent);color:var(--plum);cursor:pointer;display:grid;place-items:center}
+.scroll{display:flex;align-items:center;gap:12px;padding:18px max(5vw,16px) 0;font:700 12px Outfit,sans-serif;letter-spacing:.3em;color:var(--mute)}
+.scroll i{width:60px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.scroll i::after{content:"";position:absolute;inset:0;background:var(--acc);animation:sc 2s ease-in-out infinite}
+@keyframes sc{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+/* section heads */
+section{padding-block:clamp(64px,9vw,140px)}
+.sh{display:flex;align-items:baseline;gap:6px 20px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,56px)}
+.sh .en{font-weight:800;font-size:clamp(48px,7vw,96px);line-height:1;letter-spacing:-.03em;color:var(--plum)}
+.sh .en::first-letter{color:var(--acc)}
+.sh h2{font-size:16px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:10px}
+.sh h2::before{content:"";width:28px;height:2px;background:var(--acc)}
+.tl{display:inline-flex;align-items:center;gap:14px;font-weight:700;font-size:15px;color:var(--ink);min-height:44px}
+.tl .ar{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--acc);transition:background .25s,color .25s,transform .25s}
+.tl:hover .ar{background:var(--acc);color:#fff;transform:translateX(4px)}
+/* message */
+.manifesto{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.manifesto h3{font-size:clamp(28px,4vw,52px);line-height:1.45;color:var(--ink);text-wrap:balance}
+.manifesto h3 em{font-style:normal;color:var(--acc)}
+.manifesto p{margin:28px 0 0;font-size:17px;max-width:34em}
+.orb{position:relative;aspect-ratio:1;max-width:420px;width:100%;justify-self:center}
+.orb img{position:absolute;inset:18%;width:64%;height:64%;border-radius:50%;box-shadow:0 0 0 8px color-mix(in srgb,#fff 70%,transparent),0 30px 80px color-mix(in srgb,var(--gold) 35%,transparent)}
+.orb svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* stairs */
+.stairs{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end;position:relative}
+.step{background:var(--soft);border:0;border-radius:28px 28px 0 0;padding:28px;cursor:pointer;text-align:left;font:inherit;color:inherit;position:relative;transition:background .3s}
+.step:nth-child(2){min-height:260px}
+.step:nth-child(3){min-height:320px}
+.step:nth-child(4){min-height:380px;background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 22%,var(--soft)),var(--soft))}
+.step[aria-pressed=true]{background:color-mix(in srgb,var(--gold) 14%,var(--soft))}
+.step .n{font:800 15px Outfit,sans-serif;color:var(--acc);letter-spacing:.08em}
+.step h3{margin-top:6px;font-size:clamp(21px,2.3vw,27px);line-height:1.35;color:var(--plum)}
+.step p{margin:12px 0 0;font-size:15.5px;line-height:1.85}
+.walker{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px color-mix(in srgb,var(--acc) 40%,transparent);transition:left .6s cubic-bezier(.3,1.4,.5,1),top .6s cubic-bezier(.3,1.4,.5,1);pointer-events:none;z-index:2}
+.base{height:12px;border-radius:0 0 12px 12px;background:linear-gradient(90deg,var(--h1c),var(--h3c))}
+/* pinned philosophy */
+.pin{position:relative;height:340vh}
+.stage{position:sticky;top:72px;height:calc(100svh - 72px);display:grid;align-items:center;overflow:hidden;background:color-mix(in srgb,var(--gold) calc(var(--p,0)*16%),var(--soft));transition:background .2s}
+.pgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:center;width:100%}
+.pcount{font-weight:700;font-size:15px;color:var(--mute);letter-spacing:.08em}
+.pcount b{color:var(--acc);font-size:22px}
+.pwords{position:relative;height:clamp(64px,9vw,128px);margin:10px 0 18px;overflow:hidden}
+.pwords span{position:absolute;left:0;top:0;font-weight:800;font-size:clamp(60px,9vw,128px);line-height:1;letter-spacing:-.04em;color:var(--plum);transform:translateY(105%);transition:transform .7s cubic-bezier(.7,0,.2,1)}
+.pwords span.on{transform:none}
+.pwords span.up{transform:translateY(-105%)}
+.pitems{display:grid}
+.pi{grid-area:1/1;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.pi.on{opacity:1;transform:none}
+.pi h3{font-size:clamp(24px,2.8vw,34px);line-height:1.35;color:var(--ink)}
+.pi p{margin:14px 0 0;font-size:17px;max-width:30em}
+.pbar{margin-top:28px;height:3px;background:color-mix(in srgb,var(--plum) 15%,transparent);border-radius:3px;max-width:320px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--acc);transform-origin:left;transform:scaleX(var(--p,0))}
+.pfig svg{width:100%;height:auto;max-height:calc(100svh - 140px);display:block}
+.ps{transform-box:fill-box;transform-origin:bottom;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.pst{transition:opacity .4s}
+#pwalk{transition:transform .7s cubic-bezier(.3,1.4,.5,1)}
+@media(max-width:720px){.pin{height:300vh}.pgrid{grid-template-columns:minmax(0,1fr);gap:8px}.pfig{order:-1}.pfig svg{max-height:38svh;margin:0 auto}.pwords{margin:4px 0 8px}.pi p{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.pin{height:auto}.stage{position:relative;top:0;height:auto;padding-block:48px}.pi{grid-area:auto;opacity:1;transform:none;margin-bottom:20px}.pwords,.pcount,.pbar{display:none}}
+/* horizontal jobs */
+.hs{position:relative}
+.hs.on{padding-block:0}
+.hs.on .hstick{position:sticky;top:72px;height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hs.on .jobs{display:flex;gap:24px;width:max-content;will-change:transform}
+.hs.on .job{width:clamp(280px,31vw,390px)}
+.hs.on .job .pic{aspect-ratio:16/10}
+.hs.on .sh{margin-bottom:16px}
+.hs.on .sh .en{font-size:clamp(44px,5vw,72px)}
+.hs.on .note{margin-top:16px}
+.hs.on .jlead{margin-bottom:24px}
+.hd nav a.navline{display:block;padding:0;width:48px;height:48px;border-radius:12px;transition:transform .2s;box-shadow:0 6px 16px rgba(6,199,85,.3)}
+.hd nav a.navline:hover{transform:translateY(-2px) scale(1.05)}
+.hd nav a.navline svg{width:48px;height:48px;display:block}
+/* line */
+.line{padding-block:clamp(40px,6vw,80px)}
+.linebox{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center}
+.linebox>*{min-width:0}
+.lineic svg{width:clamp(72px,8vw,104px);height:auto;display:block}
+.line .lab{font-weight:800;font-size:15px;color:#06C755;letter-spacing:.1em}
+.line h2{margin-top:4px;font-size:clamp(24px,3vw,36px);line-height:1.4;color:var(--ink)}
+.line p{margin:10px 0 0;font-size:16px;color:var(--mute)}
+.lineact{display:grid;gap:8px;justify-items:center}
+.linebtn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;background:#06C755;color:#fff;font:700 17px "Noto Sans JP",sans-serif;white-space:nowrap;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(6,199,85,.28)}
+.linebtn:hover{transform:translateY(-2px)}
+.linebtn[aria-disabled=true]{opacity:.5;cursor:default;box-shadow:none;transform:none}
+.lineact small{font-size:13px;color:var(--mute)}
+@media(max-width:800px){.linebox{grid-template-columns:auto minmax(0,1fr)}.lineact{grid-column:1/-1;justify-items:stretch}.linebtn{width:100%}}
+/* marquee */
+.mq{overflow:hidden;padding-block:clamp(20px,3vw,36px);background:var(--acc);color:#fff}
+.mq div{display:flex;width:max-content;animation:mq 30s linear infinite}
+.mq span{font:800 clamp(40px,6vw,84px)/1 Outfit,sans-serif;letter-spacing:-.02em;padding-right:.6em;white-space:nowrap}
+.mq span b{color:color-mix(in srgb,#fff 45%,var(--acc));font-weight:800}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* top message */
+.ceo{background:var(--soft)}
+.ceog{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.ceo blockquote{margin:0;font:900 clamp(26px,3.4vw,42px)/1.45 "Zen Kaku Gothic New",sans-serif;color:var(--plum);text-wrap:balance}
+.ceo .body p{margin:0 0 1.2em;font-size:17px}
+.sign{margin-top:28px;display:flex;align-items:center;gap:16px}
+.sign img{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.sign small{display:block;font-size:13px;color:var(--mute)}
+.sign b{font:900 20px "Zen Kaku Gothic New",sans-serif;color:var(--plum)}
+/* jobs */
+.jlead{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:36px}
+.jlead p{margin:0;max-width:36em;font-size:17px}
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.job{display:grid;gap:14px;align-content:start}
+.job .pic{aspect-ratio:4/5;border-radius:24px;overflow:hidden;position:relative;display:grid;place-items:center}
+.job .pic svg.bg{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.job:hover .pic svg.bg{transform:scale(1.06)}
+.job .pic .ic{position:relative;width:34%;height:auto;aspect-ratio:1;color:#fff;stroke-width:1.6}
+.job .pic .en{position:absolute;left:18px;top:14px;font-weight:800;font-size:15px;color:#fff;letter-spacing:.08em}
+.job h3{font-size:19px;line-height:1.4}
+.job p{margin:0;font-size:15px;color:var(--mute);line-height:1.8}
+.note{margin:28px 0 0;font-size:15px;color:var(--mute)}
+/* who */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.who li{list-style:none;border-top:2px solid var(--acc);padding-top:18px;font:700 18px/1.6 "Zen Kaku Gothic New",sans-serif}
+.who li span{display:block;font:800 14px Outfit,sans-serif;color:var(--acc);margin-bottom:6px}
+/* flow */
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.flow li{background:var(--soft);border-radius:24px;padding:26px;position:relative}
+.flow .n{font:800 44px/1 Outfit,sans-serif;color:var(--acc);letter-spacing:-.02em}
+.flow h3{margin-top:14px;font-size:19px}
+.flow p{margin:8px 0 0;font-size:15px;color:var(--mute);line-height:1.8}
+/* faq */
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:22px 4px;font:700 17px/1.6 "Zen Kaku Gothic New",sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{font:800 22px Outfit,sans-serif;color:var(--acc)}
+.faq summary .pm{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);position:relative;transition:transform .3s,background .3s}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:var(--acc);translate:-50% -50%}
+.faq summary .pm::after{rotate:90deg;transition:rotate .3s}
+.faq details[open] .pm::after{rotate:0deg}
+.faq details[open] .pm{background:var(--soft)}
+.faq .a{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;padding:0 4px 24px;color:var(--ink)}
+.faq .a b{font:800 22px Outfit,sans-serif;color:var(--plum)}
+.faq .a p{margin:0;font-size:16px}
+/* company */
+.co{display:grid;grid-template-columns:minmax(7em,14em) minmax(0,1fr);margin:0;border-top:1px solid var(--line)}
+.co dt,.co dd{margin:0;padding:20px 4px;border-bottom:1px solid var(--line)}
+.co dt{font-weight:700;color:var(--plum)}
+.tel{color:var(--acc);font:800 20px Outfit,sans-serif;white-space:nowrap;letter-spacing:.02em}
+/* entry band */
+.cta{padding:0 max(2vw,10px) 10px}
+.ctabox{border-radius:clamp(20px,3vw,40px);background:linear-gradient(135deg,var(--acc),#fd57bb 60%,#fdb7e9);color:#fff;padding:clamp(48px,7vw,110px) max(5vw,20px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;position:relative;overflow:hidden}
+.ctabox .en{font-weight:800;font-size:clamp(60px,11vw,170px);line-height:.9;letter-spacing:-.04em}
+.ctabox p{margin:18px 0 0;font:700 clamp(18px,2vw,22px)/1.6 "Zen Kaku Gothic New",sans-serif}
+.ctabox .tels{display:grid;gap:10px;position:relative}
+.ctabox .tels a{display:flex;align-items:center;gap:12px;background:#fff;color:var(--acc);border-radius:999px;padding:12px 26px 12px 18px;font:800 22px Outfit,sans-serif;white-space:nowrap;transition:transform .2s}
+.ctabox .tels a:hover{transform:translateX(-4px)}
+.ctabox .tels small{font:500 13px "Noto Sans JP",sans-serif;opacity:.9}
+footer{padding:36px max(5vw,16px);display:flex;gap:12px 32px;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute)}
+/* reveal: motion only, text always visible */
+.js .rv{transform:translateY(36px);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{transform:none}
+@media(max-width:960px){.jobs,.who,.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.manifesto,.ceog{grid-template-columns:minmax(0,1fr)}.orb{max-width:300px}.ctabox{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hd nav a:not(.entry):not(.navline){display:none}.kvbox{height:auto;aspect-ratio:3/4;min-height:0}.kvlab{display:none}.kvctl{top:18px;bottom:auto;right:18px}.stairs{grid-template-columns:minmax(0,1fr);align-items:stretch}.step:nth-child(n){min-height:0;border-radius:24px}.walker,.base{display:none}.co{grid-template-columns:minmax(0,1fr)}.co dt{border-bottom:0;padding-bottom:0}}
+@media(max-width:520px){.jobs,.who,.flow{grid-template-columns:minmax(0,1fr)}.job .pic{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.slide,.slide svg,.orb svg,.mq div,.scroll i::after,.kvctl .bar i.run{animation:none;transition:none}.js .rv{transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd57bb"/><stop offset="1" stop-color="#d12f8c"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdb7e9"/><stop offset="1" stop-color="#f57ac0"/></linearGradient>
+  <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d12f8c"/><stop offset="1" stop-color="#8a1c62"/></linearGradient>
+  <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f57ac0"/><stop offset="1" stop-color="#b3247a"/></linearGradient>
+  <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd57bb" stop-opacity=".5"/><stop offset="1" stop-color="#fdb7e9" stop-opacity=".1"/></linearGradient>
+ </defs>
+ <symbol id="i-sales" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+ <symbol id="i-telco" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+ <symbol id="i-call" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></symbol>
+ <symbol id="i-back" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+ <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="M10 21l2-6 3 3v3M8 12l3-4 4 3 3 1M12 15l-1-5"/></symbol>
+ <symbol id="i-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+ <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+</svg>
+
+<header class="hd">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>RECRUIT</small></span></a>
+    <nav aria-label="メイン">
+      <a href="#message"><b>Message</b>想い</a>
+      <a href="#top-message"><b>Top Message</b>代表メッセージ</a>
+      <a href="#jobs"><b>Jobs</b>仕事を知る</a>
+      <a href="#flow"><b>Flow</b>応募の流れ</a>
+      <a href="#faq"><b>FAQ</b>よくある質問</a>
+      <a href="#line"><b>LINE</b>公式アカウント</a>
+      <a href="#company"><b>Company</b>会社情報</a>
+      <a class="entry" href="#entry">ENTRY<svg class="ic"><use href="#i-r"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<div class="kv" id="top">
+  <div class="kvbox">
+    <div class="slide on" aria-hidden="true">
+      <svg viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMid slice">
+        <rect width="1440" height="820" fill="var(--s1)"/><rect width="1440" height="820" fill="url(#rb)" opacity=".35"/>
+        <path d="M-40 200C240 110 420 300 700 210S1100 40 1500 130" fill="none" stroke="url(#rb)" stroke-width="90" stroke-linecap="round"/>
+        <clipPath id="kc"><circle cx="1120" cy="300" r="150"/></clipPath>
+        <circle cx="1120" cy="300" r="215" fill="#fff" opacity=".55"/>
+        <image href="logo.webp" x="970" y="150" width="300" height="300" clip-path="url(#kc)"/>
+        <path d="M0 600C220 540 420 520 640 550S1000 480 1220 520 1400 500 1440 505V820H0Z" fill="var(--h1c)" opacity=".85"/>
+        <path d="M0 680C260 630 460 660 700 630S1100 610 1440 640V820H0Z" fill="var(--h2c)" opacity=".9"/>
+        <path d="M0 740C300 720 600 750 900 730S1300 715 1440 730V820H0Z" fill="var(--h3c)"/>
+      </svg>
+    </div>
+    <div class="slide" aria-hidden="true">
+      <svg viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMid slice">
+        <rect width="1440" height="820" fill="var(--s2)"/>
+        <circle cx="1180" cy="200" r="120" fill="#fff" opacity=".9"/><circle cx="1180" cy="200" r="180" fill="#fff" opacity=".25"/>
+        <g fill="#fff" opacity=".92"><rect x="560" y="600" width="220" height="220" rx="18"/><rect x="780" y="480" width="220" height="340" rx="18"/><rect x="1000" y="360" width="220" height="460" rx="18"/><rect x="1220" y="240" width="260" height="580" rx="18"/></g>
+        <g fill="var(--h2c)" opacity=".5"><rect x="560" y="600" width="220" height="16"/><rect x="780" y="480" width="220" height="16"/><rect x="1000" y="360" width="220" height="16"/><rect x="1220" y="240" width="260" height="16"/></g>
+        <circle cx="1110" cy="320" r="26" fill="var(--h3c)"/><path d="M1110 346v60M1090 370l20-12 20 12M1110 406l-16 40M1110 406l16 40" stroke="var(--h3c)" stroke-width="12" stroke-linecap="round" fill="none"/>
+        <path d="M-40 520C200 440 380 560 600 480" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="60" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="slide" aria-hidden="true">
+      <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+        <rect width="1440" height="820" fill="var(--s1)"/>
+        <g fill="none" stroke-linecap="round"><path d="M-60 700C300 520 520 760 860 560S1300 300 1520 360" stroke="url(#g2)" stroke-width="140" opacity=".75"/><path d="M-60 540C260 400 560 600 880 420S1320 160 1520 200" stroke="url(#g1)" stroke-width="90" opacity=".55"/><path d="M200 900C500 700 800 820 1100 620S1500 520 1600 540" stroke="url(#g4)" stroke-width="70" opacity=".4"/></g>
+        <g fill="#fff">
+          <circle cx="980" cy="230" r="70"/><circle cx="1150" cy="320" r="46" opacity=".8"/><circle cx="860" cy="360" r="32" opacity=".7"/><circle cx="1260" cy="170" r="24" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+    <span class="kvlab">RECRUIT WEBSITE</span>
+    <div class="kvtxt">
+      <span class="big" aria-hidden="true">Rise <span>Together.</span></span>
+      <h1>やりたいことを、<br>見つけにいく場所。</h1>
+    </div>
+    <div class="kvctl"><span id="cnt">01 / 03</span><span class="bar"><i id="pbar"></i></span><button id="kvn" aria-label="次のビジュアル"><svg class="ic"><use href="#i-r"/></svg></button></div>
+  </div>
+</div>
+<div class="scroll"><i></i>SCROLL</div>
+
+<section id="message">
+  <div class="wrap">
+    <div class="sh rv"><span class="en">Message</span><h2>私たちの想い</h2></div>
+    <div class="manifesto">
+      <div class="rv">
+        <h3>やりたいことが、<br>まだ決まっていなくても<em>大丈夫。</em></h3>
+        <p>サンライズは、あなたの考え方や今の気持ちに合ったお仕事を一緒に選び、働きながら一歩ずつ、本当にやりたい仕事を見つけていく場所です。サンライズも、あなたも、一緒に昇っていける場所にしましょう。</p>
+      </div>
+      <div class="orb rv" aria-hidden="true">
+        <svg viewBox="0 0 400 400"><defs><path id="cp" d="M200 200m-178 0a178 178 0 1 1 356 0a178 178 0 1 1-356 0"/></defs><circle cx="200" cy="200" r="196" fill="none" stroke="var(--line)" stroke-width="2"/><text font-family="Outfit,sans-serif" font-weight="700" font-size="22" letter-spacing="7" fill="var(--acc)"><textPath href="#cp">SUNRISE · FIND · LEARN · RISE TOGETHER · SUNRISE · FIND · LEARN ·</textPath></text></svg>
+        <img src="logo.webp" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pin" id="pin">
+  <div class="stage">
+    <div class="wrap pgrid">
+      <div class="ptext">
+        <div class="pcount en"><b id="pnum">01</b> / 03</div>
+        <div class="pwords en" aria-hidden="true"><span class="on">FIND</span><span>LEARN</span><span>RISE</span></div>
+        <div class="pitems">
+          <div class="pi on"><h3>見つける途中の場所</h3><p>はじめから答えを持っていなくて大丈夫。いろいろな仕事に触れる中で、自分が何にワクワクするのかを探していけます。</p></div>
+          <div class="pi"><h3>学べる場所</h3><p>仕事は、いちばん身近な学びの場です。話し方、伝え方、段取りの組み方。現場で身につけたことは、どこへ行っても自分の力になります。</p></div>
+          <div class="pi"><h3>一緒に昇る場所</h3><p>サンライズが昇るだけでも、あなたが昇るだけでもなく、両方が昇っていくこと。それが私たちのいちばん大切にしていることです。</p></div>
+        </div>
+        <div class="pbar"><i id="pfill"></i></div>
+      </div>
+      <div class="pfig" aria-hidden="true">
+        <svg viewBox="0 0 600 520">
+          <defs>
+            <clipPath id="pc"><rect width="600" height="470" rx="36"/></clipPath>
+            <clipPath id="sunc"><circle cx="0" cy="0" r="95"/></clipPath>
+            <linearGradient id="psky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s1)"/><stop offset="1" stop-color="var(--s2)"/></linearGradient>
+          </defs>
+          <g clip-path="url(#pc)">
+            <rect width="600" height="470" fill="url(#psky)"/>
+            <g id="psun"><circle r="150" fill="#fff" opacity=".45"/><circle r="101" fill="#fff"/><image href="logo.webp" x="-95" y="-95" width="190" height="190" clip-path="url(#sunc)"/></g>
+            <path d="M0 400C150 370 300 390 450 375S580 380 600 385V470H0Z" fill="var(--h1c)"/>
+          </g>
+          <g id="psteps" fill="var(--acc)">
+            <rect class="ps" x="40" y="330" width="160" height="140" rx="14"/>
+            <rect class="ps" x="220" y="240" width="160" height="230" rx="14"/>
+            <rect class="ps" x="400" y="150" width="160" height="320" rx="14"/>
+          </g>
+          <g font-family="Outfit,sans-serif" font-weight="800" font-size="22" fill="#fff" text-anchor="middle">
+            <text class="pst" x="120" y="372">FIND</text><text class="pst" x="300" y="282">LEARN</text><text class="pst" x="480" y="192">RISE</text>
+          </g>
+          <g id="pwalk"><circle r="24" fill="var(--plum)"/><circle cy="-6" r="6" fill="#fff"/><path d="M-9 14q9-14 18 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+          <rect x="20" y="468" width="560" height="10" rx="5" fill="var(--h2c)"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mq" aria-hidden="true"><div><span>SUNRISE <b>—</b> RISE TOGETHER <b>—</b> FIND YOUR WAY <b>—</b></span><span>SUNRISE <b>—</b> RISE TOGETHER <b>—</b> FIND YOUR WAY <b>—</b></span></div></div>
+
+<section class="ceo" id="top-message">
+  <div class="wrap">
+    <div class="sh rv"><span class="en">Top Message</span><h2>代表メッセージ</h2></div>
+    <div class="ceog">
+      <blockquote class="rv">やりたいことがなかった私たちが、出会いで自分の道を見つけた。</blockquote>
+      <div class="body rv">
+        <p>私たち二人は、もともとやりたいことがありませんでした。</p>
+        <p>本田は大学での幅広い出会いの中で。森部は通信のお仕事に入り、いろいろな職場の人と出会う中で。それぞれ価値観を広げることができました。いろいろな人と出会って自分の道が定まり、最終的に社長になるという道を選びました。</p>
+        <p>だから、みんなにもそうなってほしい。サンライズという名前のように、ここに集まるみんなが昇っていく未来をつくりたいと思っています。</p>
+        <div class="sign"><img src="logo.webp" alt=""><div><small>サンライズ株式会社 共同代表</small><b>本田 唯翔　森部 太陽</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="jobs" class="hs">
+  <div class="hstick"><div class="wrap">
+    <div class="sh rv"><span class="en">Jobs</span><h2>仕事を知る</h2></div>
+    <div class="jlead rv"><p>いろいろな仕事に、触れてみる。サンライズでは、こんな分野のお仕事を扱っています。合いそうなものから、気軽に試してみてください。</p></div>
+    <div class="jobs" id="joblist"></div>
+    <p class="note rv">未経験からはじめられるお仕事もあります。どんな仕事が合うかは、面談で一緒に考えます。</p>
+  </div></div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><span class="en">Who</span><h2>こんな人を待っています</h2></div>
+    <ul class="who rv" style="padding:0;margin:0">
+      <li><span class="en">01</span>やりたいことを、これから見つけたい</li>
+      <li><span class="en">02</span>働きながら、新しいことを学びたい</li>
+      <li><span class="en">03</span>いろいろな仕事を経験してみたい</li>
+      <li><span class="en">04</span>仲間と一緒に成長していきたい</li>
+    </ul>
+  </div>
+</section>
+
+<section id="flow" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><span class="en">Flow</span><h2>応募の流れ</h2></div>
+    <ol class="flow">
+      <li class="rv"><span class="n en">01</span><h3>お問い合わせ</h3><p>まずはお電話でお気軽にご連絡ください。</p></li>
+      <li class="rv"><span class="n en">02</span><h3>サンライズと面談</h3><p>これまでのこと、これからやってみたいことを聞かせてください。</p></li>
+      <li class="rv"><span class="n en">03</span><h3>お仕事のご紹介</h3><p>あなたに合いそうなお仕事を一緒に選びます。条件はお仕事ごとに異なるので、ここで詳しく説明します。就業先との面談がある場合もあります。</p></li>
+      <li class="rv"><span class="n en">04</span><h3>スタート</h3><p>働きはじめてからも、サンライズが一緒に伴走します。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><span class="en">FAQ</span><h2>よくある質問</h2></div>
+    <div class="faq rv" id="faqlist"></div>
+  </div>
+</section>
+
+<section id="company" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><span class="en">Company</span><h2>会社情報</h2></div>
+    <dl class="co rv" id="co"></dl>
+  </div>
+</section>
+
+<section class="line" id="line">
+  <div class="wrap linebox rv">
+    <div class="lineic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#06C755"/><path d="M24 11c-8.3 0-15 5.4-15 12 0 5.9 5.3 10.8 12.4 11.8.5.1 1.1.3 1.3.7.1.4.1.9 0 1.3l-.2 1.3c-.1.4-.3 1.5 1.3.8s8.7-5.1 11.8-8.8C37.9 27.6 39 25.4 39 23c0-6.6-6.7-12-15-12z" fill="#fff"/><text x="24" y="27" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="9" fill="#06C755">LINE</text></svg></div>
+    <div>
+      <span class="en lab">LINE</span>
+      <h2>サンライズ株式会社<br>LINE公式アカウント</h2>
+      <p>お得な情報は、LINEでお届けしています。下のボタンから友だち追加してください。</p>
+    </div>
+    <div class="lineact"><a class="linebtn" id="linebtn" href="https://lin.ee/9UImuZ1">LINEで友だち追加</a><small id="linenote">タップするとLINEが開きます</small></div>
+  </div>
+</section>
+
+<div class="cta" id="entry">
+  <div class="ctabox rv">
+    <div><span class="en">ENTRY</span><p>一緒に、昇っていきませんか。<br>やりたいことが決まっていなくても大丈夫です。</p></div>
+    <div class="tels"><small>お問い合わせはお電話で</small><a href="tel:08057468285"><svg class="ic"><use href="#i-tel"/></svg>080-5746-8285</a><a href="tel:07089311403"><svg class="ic"><use href="#i-tel"/></svg>070-8931-1403</a></div>
+  </div>
+</div>
+
+<footer>
+  <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>RECRUIT</small></span></a>
+  <span>東京都墨田区太平4-12-3 401 TTプレイス錦糸町</span>
+</footer>
+
+<script>
+{
+  const jobs=[
+    ['SALES','i-sales','g1','営業・インサイドセールス','電話やオンラインで、企業にサービスを紹介するお仕事。伝える力が伸びます。'],
+    ['MOBILE','i-telco','g2','通信の販売','家電量販店やイベント会場で、スマホや光回線をご案内するお仕事です。'],
+    ['CALL','i-call','g4','コールセンター','お客様からのお問い合わせに電話で応えるお仕事。聞く力が身につきます。'],
+    ['OFFICE','i-back','g3','バックオフィス','書類のチェックや入力など、チームを支える事務のお仕事です。']];
+  document.getElementById('joblist').innerHTML=jobs.map(([en,ic,g,t,d],i)=>`<div class="job rv"><div class="pic"><svg class="bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice"><rect width="400" height="500" fill="url(#${g})"/><circle cx="${320-i*40}" cy="${90+i*30}" r="120" fill="#fff" opacity=".14"/><path d="M-20 ${420-i*20}C120 ${360-i*10} 240 ${460-i*20} 420 ${380-i*10}V520H-20Z" fill="#fff" opacity=".16"/></svg><span class="en">${en}</span><svg class="ic"><use href="#${ic}"/></svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const faq=[
+    ['やりたいことが決まっていなくても応募できますか？','はい、大丈夫です。サンライズは、やりたいことを見つけていく途中の人のための場所です。面談で、あなたの考え方や今の気持ちを聞かせてください。'],
+    ['未経験でも働けますか？','未経験からはじめられるお仕事もあります。どんな仕事が合うかは、面談で一緒に考えます。'],
+    ['給与や勤務地などの条件はどこで確認できますか？','条件はお仕事ごとに異なるため、面談でお仕事をご紹介するときに詳しくご説明します。'],
+    ['問い合わせはどうすればいいですか？','お電話（080-5746-8285 または 070-8931-1403）でお気軽にご連絡ください。']];
+  document.getElementById('faqlist').innerHTML=faq.map(([q,a],i)=>`<details${i===0?' open':''}><summary><span class="q">Q</span>${q}<span class="pm" aria-hidden="true"></span></summary><div class="a"><b>A</b><p>${a}</p></div></details>`).join('');
+
+  const tel=n=>`<a class="tel" href="tel:${n.replace(/-/g,'')}">${n}</a>`;
+  const co=[['会社名','サンライズ株式会社'],['所在地','東京都墨田区太平4-12-3 401 TTプレイス錦糸町'],['代表者','共同代表　本田 唯翔／森部 太陽'],['設立','2026年12月'],['事業内容','人材派遣、人材教育'],['お問い合わせ',tel('080-5746-8285')+'<br>'+tel('070-8931-1403')]];
+  document.getElementById('co').innerHTML=co.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+
+  const LINE_URL='https://lin.ee/9UImuZ1';
+  if(LINE_URL){const lb=document.getElementById('linebtn');lb.href=LINE_URL;lb.removeAttribute('aria-disabled');lb.target='_blank';lb.rel='noopener';document.getElementById('linenote').textContent='タップするとLINEが開きます';}
+  else document.getElementById('linebtn').addEventListener('click',e=>e.preventDefault());
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slides=[...document.querySelectorAll('.slide')];
+  const cnt=document.getElementById('cnt'),pbar=document.getElementById('pbar');
+  let si=0,timer=null;
+  const show=i=>{si=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('on',j===si));cnt.textContent=`0${si+1} / 0${slides.length}`;pbar.classList.remove('run');void pbar.offsetWidth;if(!reduce)pbar.classList.add('run')};
+  const loop=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>show(si+1),6000)};
+  document.getElementById('kvn').addEventListener('click',()=>{show(si+1);loop()});
+  show(0);loop();
+
+  const pin=document.getElementById('pin'),stage=pin.querySelector('.stage');
+  const words=[...pin.querySelectorAll('.pwords span')],items=[...pin.querySelectorAll('.pi')];
+  const psteps=[...pin.querySelectorAll('.ps')],plabels=[...pin.querySelectorAll('.pst')];
+  const psun=document.getElementById('psun'),pwalk=document.getElementById('pwalk'),pnum=document.getElementById('pnum');
+  const tops=[[120,306],[300,216],[480,126]];
+  let lastI=-1;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const ease=t=>1-(1-t)**3;
+  const scene=()=>{
+    const r=pin.getBoundingClientRect(),run=pin.offsetHeight-stage.offsetHeight;
+    const p=reduce?1:clamp(-r.top/(run||1),0,1);
+    stage.style.setProperty('--p',p.toFixed(3));
+    psun.setAttribute('transform',`translate(170 ${(500-370*ease(p)).toFixed(1)})`);
+    psteps.forEach((el,i)=>{const t=reduce?1:clamp((p*3-i)*1.6+.15,0,1);el.style.transform=`scaleY(${t.toFixed(3)})`;plabels[i].style.opacity=t>.9?1:0});
+    const i=reduce?2:Math.min(2,Math.floor(p*3));
+    if(i!==lastI){
+      words.forEach((w,j)=>{w.classList.toggle('on',j===i);w.classList.toggle('up',j<i)});
+      items.forEach((it,j)=>it.classList.toggle('on',j===i));
+      pnum.textContent='0'+(i+1);
+      const [x,y]=tops[i];pwalk.style.transform=`translate(${x}px,${y}px)`;
+      lastI=i;
+    }
+  };
+  const hs=document.getElementById('jobs'),track=document.getElementById('joblist');
+  let hsOn=false,over=0;
+  const sizeHs=()=>{
+    hsOn=!reduce&&innerWidth>900;
+    hs.classList.toggle('on',hsOn);
+    if(!hsOn){hs.style.height='';track.style.transform='';return}
+    over=Math.max(0,track.scrollWidth-track.parentElement.clientWidth);
+    hs.style.height=(hs.querySelector('.hstick').offsetHeight+over*1.5+innerHeight*.3)+'px';
+  };
+  const slide=()=>{
+    if(!hsOn)return;
+    const r=hs.getBoundingClientRect(),run=hs.offsetHeight-hs.querySelector('.hstick').offsetHeight;
+    const p=clamp((-r.top-innerHeight*.15)/((run-innerHeight*.3)||1),0,1);
+    track.style.transform=`translateX(${(-over*p).toFixed(1)}px)`;
+  };
+  let ticking=false;
+  const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{scene();slide();ticking=false})};
+  addEventListener('scroll',onScroll,{passive:true});
+  const hro=new ResizeObserver(()=>{sizeHs();scene();slide()});hro.observe(document.body);
+  sizeHs();scene();
+
+  if('IntersectionObserver' in window&&!reduce){
+    document.documentElement.classList.add('js');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+    document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.length>2?sib.indexOf(el)%4*90:0)+'ms';io.observe(el)});
+  }
+}
+</script>
+</body>
+</html>
