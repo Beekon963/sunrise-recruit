@@ -350,7 +350,57 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .fill .fc{transition:opacity .25s}
 @media(max-width:720px){.hp{height:220vh}.hsun{width:120px}.hp .kvtxt .big{font-size:clamp(44px,13vw,64px)}}
 @media(prefers-reduced-motion:reduce){.hp{height:auto}.hstage{position:relative;top:0;height:min(80svh,720px)}.spark,.scue,.kvtxt2{display:none}.js .sh .en .ch{transform:none}}
-.tels a .who{font:700 13px "Zen Kaku Gothic New",sans-serif;color:var(--mute);margin-right:8px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.7)}
+.ctabox .tels a .who,.tels a .who{flex:0 0 auto!important;width:auto!important;font:700 13px "Zen Kaku Gothic New",sans-serif;color:var(--mute);margin-right:8px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.7)}
+
+/* ===== PC enhancements ===== */
+.rail,.dots,.cur,.hchips,.hmeta{display:none}
+.mq.rev div{animation-direction:reverse}
+.ft{display:block;padding:clamp(48px,6vw,90px) max(5vw,16px) 28px;border-top:1px solid var(--gline);background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--acc) 7%,transparent))}
+.ft .ftop{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:flex-start}
+.ft nav{display:grid;grid-template-columns:repeat(4,auto);gap:10px 36px}
+.ft nav a{color:var(--ink);text-decoration:none;font:700 14px Outfit,"Zen Kaku Gothic New",sans-serif;display:flex;flex-direction:column;line-height:1.4}
+.ft nav a small{font:500 11px "Noto Sans JP",sans-serif;color:var(--mute)}
+.ft nav a:hover{color:var(--acc)}
+.ftbig{font:900 clamp(80px,19vw,320px)/.82 Outfit,sans-serif;letter-spacing:-.05em;margin:clamp(30px,5vw,70px) 0 18px;background:linear-gradient(100deg,var(--plum),var(--acc) 45%,color-mix(in srgb,var(--acc) 35%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.ft .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13px;color:var(--mute);border-top:1px solid var(--gline);padding-top:18px}
+@media(max-width:720px){.ft nav{grid-template-columns:repeat(2,auto)}}
+section.hasbg{position:relative;overflow:clip}
+section.hasbg>.wrap{position:relative;z-index:1}
+.bgw{position:absolute;top:clamp(30px,5vw,80px);right:0;font:900 clamp(110px,17vw,300px)/.8 Outfit,sans-serif;letter-spacing:-.045em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 20%,transparent);pointer-events:none;user-select:none;z-index:0;white-space:nowrap;will-change:transform}
+@media(max-width:1099px){.bgw{display:none}}
+@media(min-width:1100px){
+ .rail,.dots{transition:opacity .5s}
+ .rail{display:flex;position:fixed;left:24px;bottom:30px;z-index:40;writing-mode:vertical-rl;rotate:180deg;align-items:center;gap:14px;font:700 11px Outfit,sans-serif;letter-spacing:.32em;color:var(--plum);pointer-events:none}
+ .rail i{width:1px;height:56px;background:color-mix(in srgb,var(--plum) 30%,transparent)}
+ .rail b{color:var(--acc);font-weight:800}
+ .dots{display:flex;flex-direction:column;gap:14px;position:fixed;right:24px;top:50%;translate:0 -50%;z-index:40}
+ .dots a{position:relative;width:10px;height:10px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);background:rgba(255,255,255,.7);transition:transform .3s,background .3s}
+ .dots a.on{background:var(--acc);transform:scale(1.35)}
+ .dots a span{position:absolute;right:20px;top:50%;translate:6px -50%;white-space:nowrap;font:700 11px Outfit,sans-serif;letter-spacing:.16em;color:var(--plum);opacity:0;transition:opacity .3s,translate .3s;pointer-events:none;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.8);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(200,60,140,.12)}
+ .dots a:hover span,.dots a:focus-visible span{opacity:1;translate:0 -50%}
+ #faq>.wrap,#company>.wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,5vw,96px);align-items:start}
+ #faq .sh,#company .sh{flex-direction:column;align-items:flex-start;gap:14px;position:sticky;top:130px;margin:0}
+ #faq .sh .en,#company .sh .en{font-size:clamp(48px,4.6vw,72px);white-space:nowrap}
+ .flow li{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,background .5s;overflow:hidden}
+ .flow li::after{content:attr(data-n);position:absolute;right:-6px;bottom:-26px;font:900 130px/1 Outfit,sans-serif;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--acc) 18%,transparent);pointer-events:none;transition:transform .6s}
+ .flow li:hover{transform:translateY(-8px);box-shadow:0 24px 50px rgba(200,60,140,.16);background:rgba(255,255,255,.85)}
+ .flow li:hover::after{transform:translateY(-10px)}
+ .hchips{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;will-change:transform,opacity}
+ .hchips span{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 12px 34px rgba(200,60,140,.16);font:600 12px Outfit,sans-serif;letter-spacing:.12em;color:var(--mute);animation:chip 6s ease-in-out infinite;animation-delay:var(--d)}
+ .hchips span em{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;letter-spacing:0;font-size:11px}
+ .hchips span b{font-weight:800;color:var(--plum);letter-spacing:.14em}
+ .hchips span small{font:700 11px "Zen Kaku Gothic New",sans-serif;letter-spacing:.04em;color:var(--mute)}
+ .hmeta{display:flex;gap:10px;position:absolute;left:clamp(20px,5vw,72px);top:clamp(22px,3.4vh,40px);z-index:3;will-change:opacity}
+ .hmeta span{padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);backdrop-filter:blur(10px);font:700 11px Outfit,"Zen Kaku Gothic New",sans-serif;letter-spacing:.16em;color:var(--plum)}
+ .hmeta span:first-child{background:var(--plum);color:#fff;border-color:transparent}
+}
+@keyframes chip{50%{transform:translateY(-10px)}}
+@media(min-width:1100px) and (pointer:fine){
+ .cur{display:block;position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid var(--acc);z-index:200;pointer-events:none;opacity:0;transition:width .35s,height .35s,margin .35s,background .35s,opacity .35s,border-color .35s}
+ .cur.show{opacity:.85}
+ .cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:color-mix(in srgb,var(--acc) 14%,transparent);border-color:transparent}
+}
+@media(prefers-reduced-motion:reduce){.cur,.hchips{display:none!important}.hchips span{animation:none}}
 </style>
 </head>
 <body>
@@ -403,6 +453,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <svg class="hill" id="hl1" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C220 60 420 40 640 70S1000 0 1220 40 1400 20 1440 25V300H0Z" fill="var(--h1c)" opacity=".85"/></svg>
       <svg class="hill" id="hl2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C260 120 460 150 700 120S1100 100 1440 130V300H0Z" fill="var(--h2c)" opacity=".9"/></svg>
       <svg class="hill" id="hl3" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230C300 210 600 240 900 220S1300 205 1440 220V300H0Z" fill="var(--h3c)"/></svg>
+      <div class="hmeta" id="hmeta" aria-hidden="true"><span>EST. 2026</span><span>TOKYO · SUMIDA</span><span>人材紹介・人材教育</span></div>
+      <div class="hchips" id="hchips" aria-hidden="true"><span style="--x:57%;--y:22%;--d:0s"><em>01</em><b>FIND</b><small>見つける</small></span><span style="--x:79%;--y:15%;--d:-2s"><em>02</em><b>LEARN</b><small>学ぶ</small></span><span style="--x:83%;--y:63%;--d:-4s"><em>03</em><b>RISE</b><small>昇る</small></span></div>
       <span class="kvlab">CAREER SITE</span>
       <div class="kvtxt" id="ht1">
         <span class="big" aria-hidden="true"><span class="w">Rise</span> <span class="w acc">Together.</span></span>
@@ -613,7 +665,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </div>
 </section>
 
-<section id="faq" style="padding-top:0">
+<div class="mq rev" aria-hidden="true"><div><span>SUNRISE &amp; YOU <b>—</b> 一歩ずつ、昇っていく <b>—</b></span><span>SUNRISE &amp; YOU <b>—</b> 一歩ずつ、昇っていく <b>—</b></span></div></div>
+
+<section id="faq">
   <div class="wrap">
     <div class="sh rv"><span class="en">FAQ</span><h2>よくある質問</h2></div>
     <div class="faq rv" id="faqlist"></div>
@@ -646,9 +700,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </div>
 </div>
 
-<footer>
-  <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>CAREERS</small></span></a>
-  <span>東京都墨田区太平4-12-3 401 TTプレイス錦糸町</span>
+<footer class="ft">
+  <div class="ftop">
+    <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>CAREERS</small></span></a>
+    <nav aria-label="フッター"><a href="#message">Message<small>想い</small></a><a href="#vision">Vision<small>存在意義</small></a><a href="#top-message">Top Message<small>代表メッセージ</small></a><a href="#jobs">Jobs<small>仕事を知る</small></a><a href="#flow">Flow<small>応募の流れ</small></a><a href="#faq">FAQ<small>よくある質問</small></a><a href="#company">Company<small>会社情報</small></a><a href="#entry">Entry<small>エントリー</small></a></nav>
+  </div>
+  <div class="ftbig" aria-hidden="true">SUNRISE</div>
+  <div class="fbot"><span>東京都墨田区太平4-12-3 401 TTプレイス錦糸町</span><small>© 2026 サンライズ株式会社</small></div>
 </footer>
 
 <script>
@@ -763,6 +821,44 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     document.documentElement.classList.add('js');
     const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
     document.querySelectorAll('.rv').forEach(el=>{const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));el.style.transitionDelay=(sib.length>2?sib.indexOf(el)%4*90:0)+'ms';io.observe(el)});
+  }
+}
+</script>
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const secs=[['message','MESSAGE'],['vision','VISION'],['top-message','TOP MESSAGE'],['jobs','JOBS'],['flow','FLOW'],['faq','FAQ'],['company','COMPANY'],['entry','ENTRY']].map(([id,l])=>[document.getElementById(id),l]).filter(s=>s[0]);
+  const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');document.body.appendChild(rail);
+  const dots=document.createElement('nav');dots.className='dots';dots.setAttribute('aria-label','ページ内の位置');
+  dots.innerHTML=secs.map(([el,l])=>`<a href="#${el.id}" aria-label="${l}"><span>${l}</span></a>`).join('');document.body.appendChild(dots);
+  const da=[...dots.children];
+  const bgs=[['message','MESSAGE'],['top-message','FOUNDERS'],['flow','FLOW'],['faq','Q&A'],['company','SUNRISE']].map(([id,w])=>{const s=document.getElementById(id);if(!s)return null;s.classList.add('hasbg');const b=document.createElement('span');b.className='bgw';b.setAttribute('aria-hidden','true');b.textContent=w;s.prepend(b);return [s,b]}).filter(Boolean);
+  document.querySelectorAll('.flow li').forEach((li,i)=>li.dataset.n=String(i+1).padStart(2,'0'));
+  const hp=document.getElementById('top'),hs=document.getElementById('hstage'),chips=document.getElementById('hchips'),meta=document.getElementById('hmeta');
+  let cur=-1;
+  const tick=()=>{
+    let k=-1;secs.forEach(([el],i)=>{if(el.getBoundingClientRect().top<innerHeight*.45)k=i});
+    if(k!==cur){cur=k;rail.style.opacity=k<0?0:1;dots.style.opacity=k<0?0:1;dots.style.pointerEvents=k<0?'none':'';da.forEach((a,i)=>a.classList.toggle('on',i===k));
+      rail.innerHTML=k<0?'SUNRISE CAREERS<i></i><b>00</b> / '+String(secs.length).padStart(2,'0'):'<b>'+String(k+1).padStart(2,'0')+'</b> / '+String(secs.length).padStart(2,'0')+'<i></i>'+secs[k][1]}
+    if(!reduce){bgs.forEach(([s,b])=>{const r=s.getBoundingClientRect();const t=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1);b.style.transform=`translateX(${((.5-t)*22).toFixed(2)}vw)`})}
+    if(hp&&hs){const run=hp.offsetHeight-hs.offsetHeight;const p=reduce?0:clamp(-hp.getBoundingClientRect().top/(run||1),0,1);const o=1-clamp((p-.1)/.2,0,1);
+      if(chips){chips.style.opacity=o.toFixed(3);chips.style.transform=`translateY(${(-p*260).toFixed(1)}px)`}
+      if(meta)meta.style.opacity=(1-clamp(p/.15,0,1)).toFixed(3)}
+  };
+  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+  if(!reduce&&matchMedia('(pointer:fine)').matches){
+    const c=document.createElement('div');c.className='cur';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
+    let tx=0,ty=0,x=0,y=0,run=false;
+    const loop=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(loop);else run=false};
+    addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;c.classList.add('show');c.classList.toggle('big',!!e.target.closest('a,button,summary,.job,.flow li'));if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
+    document.addEventListener('pointerleave',()=>c.classList.remove('show'));
+    document.querySelectorAll('.entry,.ctabox a,.linebox a,.tels a').forEach(el=>{
+      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.translate=`${((e.clientX-r.left-r.width/2)*.18).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*.25).toFixed(1)}px`});
+      el.addEventListener('pointerleave',()=>{el.style.translate=''});el.style.transition=(getComputedStyle(el).transition||'')+',translate .35s cubic-bezier(.2,.7,.2,1)'});
+    document.querySelectorAll('.job .pic').forEach(el=>{el.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';
+      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${(dx*10).toFixed(2)}deg) rotateX(${(-dy*10).toFixed(2)}deg) scale(1.02)`});
+      el.addEventListener('pointerleave',()=>{el.style.transform=''})});
   }
 }
 </script>
