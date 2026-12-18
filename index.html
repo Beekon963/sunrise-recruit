@@ -729,7 +729,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     hstage.style.setProperty('--e',ease(clamp(p/.3,0,1)).toFixed(3));
     const s=ease(clamp(p/.7,0,1));
     const sunH=hsun.offsetHeight;
-    const W=kvb.clientWidth,mob=W<720,y0=H*(mob?.5:.66)-sunH/2,y1=H*(mob?.06:.02);
+    const W=kvb.clientWidth,mob=W<720,y0=mob?H*.5-sunH/2:H*.56-sunH*.82,y1=H*(mob?.06:.02);
     const x0=mob?0:W*.24,sx=lerp(x0,0,s);
     hsun.style.transform=`translate(${sx.toFixed(1)}px,${lerp(y0,y1,s).toFixed(1)}px) scale(${lerp(.82,.86,s).toFixed(3)})`;
     hglow.style.transform=`translate(${sx.toFixed(1)}px,${(lerp(y0,y1,s)+sunH/2).toFixed(1)}px)`;
