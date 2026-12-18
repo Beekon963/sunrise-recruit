@@ -409,6 +409,61 @@ section.hasbg>.wrap{position:relative;z-index:1}
  html.livebg body::before{display:none}
  html.livebg .vision{background:transparent}
 }
+
+/* ===== hero CTA / business / contact / privacy ===== */
+.hp .kvtxt h1{font-size:clamp(26px,3.4vw,46px);line-height:1.35}
+.hsub{margin:10px 0 0;font:700 clamp(14px,1.3vw,17px)/1.8 "Zen Kaku Gothic New",sans-serif;color:var(--mute)}
+.hcta{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(16px,2.4vh,26px);pointer-events:auto}
+.pbtn{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 10px 0 26px;border-radius:999px;font:700 15px "Zen Kaku Gothic New",sans-serif;text-decoration:none;white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+.pbtn .ic{width:34px;height:34px;padding:9px;border-radius:50%;box-sizing:border-box;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pbtn:hover .ic{transform:translateX(4px)}
+.pbtn.pri{background:var(--acc);color:#fff;box-shadow:0 12px 30px rgba(220,60,150,.3)}
+.pbtn.pri .ic{background:rgba(255,255,255,.22);color:#fff}
+.pbtn.ghost{background:rgba(255,255,255,.6);color:var(--plum);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(12px)}
+.pbtn.ghost .ic{background:var(--plum);color:#fff}
+.pbtn.dark{background:#fff;color:var(--plum)}
+.pbtn.dark .ic{background:var(--plum);color:#fff}
+@media(max-width:720px){.hp .kvtxt h1{font-size:clamp(24px,7vw,30px)}.hsub{font-size:13px}.hcta{gap:8px}.pbtn{min-height:46px;font-size:13px;padding-left:18px}.pbtn .ic{width:28px;height:28px;padding:7px}}
+.biz{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,88px);align-items:start}
+.biz .tag{display:flex;align-items:center;gap:12px;font:700 15px "Zen Kaku Gothic New",sans-serif;color:var(--ink);margin:0 0 8px}
+.biz .tag b{font:800 12px Outfit,sans-serif;letter-spacing:.2em;padding:6px 14px;border-radius:99px;background:var(--acc);color:#fff}
+.biz .next .tag b{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+.biz ol{list-style:none;margin:0;padding:0}
+.biz .now li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px clamp(18px,2.4vw,34px);padding:clamp(22px,3vw,36px) 0;border-bottom:1px solid var(--line)}
+.biz .now li:first-child{border-top:1px solid var(--line)}
+.biz .now .k{grid-row:span 2;font:800 clamp(56px,6vw,92px)/.9 Outfit,sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.biz .now h3{font-size:clamp(19px,1.8vw,24px);line-height:1.5}
+.biz .now p{margin:6px 0 0;color:var(--mute);font-size:15.5px}
+.biz .next{padding:clamp(24px,3vw,40px);border-radius:28px;background:var(--glass,rgba(255,255,255,.55));border:1px solid var(--gline,rgba(255,255,255,.8));backdrop-filter:blur(14px)}
+.biz .next li{padding:18px 0;border-bottom:1px dashed var(--line)}
+.biz .next li:last-child{border-bottom:0}
+.biz .next h3{font-size:17px;display:flex;align-items:center;gap:10px}
+.biz .next h3::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--acc);flex:none}
+.biz .next p{margin:6px 0 0;font-size:14.5px;color:var(--mute);line-height:1.8}
+.biz .note,.lnote{margin:14px 0 0;font-size:12.5px;color:var(--mute)}
+@media(max-width:900px){.biz{grid-template-columns:minmax(0,1fr)}}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.ct>div{position:relative;overflow:hidden;border-radius:32px;padding:clamp(28px,4vw,56px);display:grid;align-content:start;gap:14px}
+.ct .you{background:linear-gradient(150deg,rgba(255,255,255,.75),rgba(255,215,236,.6));border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(14px)}
+.ct .biz2{background:linear-gradient(150deg,var(--plum),color-mix(in srgb,var(--plum) 70%,var(--acc)));color:#fff}
+.ct .for{font:800 12px Outfit,sans-serif;letter-spacing:.24em;color:var(--acc)}
+.ct .biz2 .for{color:color-mix(in srgb,var(--acc) 40%,#fff)}
+.ct h3{font-size:clamp(22px,2.2vw,30px);line-height:1.4}
+.ct p{margin:0;font-size:15px;line-height:1.9;color:var(--mute)}
+.ct .biz2 p{color:rgba(255,255,255,.82)}
+.ct .acts{display:grid;gap:10px;margin-top:10px}
+.ct .tl{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-radius:18px;background:rgba(255,255,255,.7);color:var(--acc);text-decoration:none;font:800 20px Outfit,sans-serif;transition:transform .3s}
+.ct .tl small{font:700 13px "Zen Kaku Gothic New",sans-serif;color:var(--mute)}
+.ct .biz2 .tl{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.ct .biz2 .tl small{color:rgba(255,255,255,.8)}
+.ct .tl:hover{transform:translateX(4px)}
+.ct .sun{position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%);pointer-events:none}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+.fab{display:none}
+@media(min-width:721px){.hp .scue{left:auto;right:clamp(64px,7vw,110px);translate:0 0}}
+@media(max-width:720px){.hp .scue{display:none}}
+@media(max-width:720px){.fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:60;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--acc);color:#fff;font:700 14px "Zen Kaku Gothic New",sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(220,60,150,.35);transition:opacity .3s,transform .3s}.fab.hide{opacity:0;transform:translateY(20px);pointer-events:none}}
+.ft .legal{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -438,7 +493,7 @@ section.hasbg>.wrap{position:relative;z-index:1}
       <a href="#vision"><b>Vision</b>存在意義</a>
       <a href="#top-message"><b>Top Message</b>代表メッセージ</a>
       <a href="#jobs"><b>Jobs</b>仕事を知る</a>
-      <a href="#flow"><b>Flow</b>応募の流れ</a>
+      <a href="#business"><b>Business</b>事業内容</a>
       <a href="#faq"><b>FAQ</b>よくある質問</a>
       <a href="#line"><b>LINE</b>公式アカウント</a>
       <a href="#company"><b>Company</b>会社情報</a>
@@ -466,7 +521,9 @@ section.hasbg>.wrap{position:relative;z-index:1}
       <span class="kvlab">CAREER SITE</span>
       <div class="kvtxt" id="ht1">
         <span class="big" aria-hidden="true"><span class="w">Rise</span> <span class="w acc">Together.</span></span>
-        <h1>やりたいことを、<br>見つけにいく場所。</h1>
+        <h1>まだ知らない、<br>自分の可能性へ。</h1>
+        <p class="hsub">やりたいことは、最初から決まっていなくていい。</p>
+        <div class="hcta" id="hcta"><a class="pbtn pri" href="#contact">働きたい・相談したい方<svg class="ic"><use href="#i-r"/></svg></a><a class="pbtn ghost" href="#contact-biz">法人のお客さま<svg class="ic"><use href="#i-r"/></svg></a></div>
       </div>
       <div class="kvtxt2" id="ht2" aria-hidden="true">
         <span class="en">Sunrise &amp; You</span>
@@ -578,6 +635,7 @@ section.hasbg>.wrap{position:relative;z-index:1}
         <ol class="ladder" aria-label="目指せるステップ">
           <li style="--i:0">現場スタッフ</li><li style="--i:1">営業職</li><li style="--i:2">リーダー</li><li style="--i:3">事業責任者</li><li style="--i:4">役員</li><li style="--i:5">新しく生まれた会社の代表・株主</li>
         </ol>
+<p class="lnote">※ キャリアの一例です。昇進や独立を約束するものではありません。</p>
         <p>そして、肩書だけではなく、経営に携わることで得られる本質的な価値も還元していきたい。</p>
         <div class="values">
           <div><b>AUTHORITY</b><span>自分の意思で事業を動かせる権限</span></div>
@@ -640,6 +698,31 @@ section.hasbg>.wrap{position:relative;z-index:1}
   </div>
 </section>
 
+<section id="business">
+  <div class="wrap">
+    <div class="sh rv"><span class="en">Business</span><h2>事業内容</h2></div>
+    <p class="rv" style="max-width:40em;margin:-12px 0 clamp(28px,4vw,52px);font-size:17px">事業は、人が成長するための環境であり、新しい挑戦を支える土台です。いまできることから、一歩ずつ広げていきます。</p>
+    <div class="biz">
+      <div class="now rv">
+        <p class="tag"><b>NOW</b>現在の取り組み</p>
+        <ol>
+          <li><span class="k" aria-hidden="true">A</span><h3>携帯販売を中心とした、仕事の機会づくり</h3><p>家電量販店やイベント会場などで、スマートフォンや通信サービスをご案内するお仕事です。未経験からはじめやすく、人と話す力、伝える力、段取りの力が身につきます。</p></li>
+          <li><span class="k" aria-hidden="true">B</span><h3>働きながら学ぶ、育成と伴走</h3><p>一人ひとりの考え方や今の気持ちを聞いたうえで、合いそうなお仕事を一緒に選びます。働きはじめてからも相談にのり、次の一歩を一緒に考えます。</p></li>
+        </ol>
+      </div>
+      <div class="next rv">
+        <p class="tag"><b>NEXT</b>これから広げていくこと</p>
+        <ol>
+          <li><h3>職種の広がり</h3><p>コールセンター、バックオフィス、営業など、経験できるお仕事の種類を増やしていきます。</p></li>
+          <li><h3>人材紹介</h3><p>準備を進めています。必要な許可を確認・取得したうえで開始します。</p></li>
+          <li><h3>新しい事業づくり</h3><p>メンバーが見つけた「やりたいこと」に事業性があれば、会社の資金・人材・人脈・ノウハウを使って事業化に挑戦します。</p></li>
+        </ol>
+        <p class="note">※ NEXTは今後の計画で、現時点で提供しているサービスではありません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="jobs" class="hs">
   <div class="hstick"><div class="wrap">
     <div class="sh rv"><span class="en">Jobs</span><h2>仕事を知る</h2></div>
@@ -689,6 +772,36 @@ section.hasbg>.wrap{position:relative;z-index:1}
   </div>
 </section>
 
+<section id="contact">
+  <div class="wrap">
+    <div class="sh rv"><span class="en">Contact</span><h2>お問い合わせ</h2></div>
+    <div class="ct">
+      <div class="you rv">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="for">FOR YOU</span>
+        <h3>働きたい方・<br>相談したい方</h3>
+        <p>お仕事のこと、これからのこと、どんなことでもご相談ください。LINEなら気軽にメッセージを送れます。</p>
+        <div class="acts">
+          <a class="linebtn" href="https://lin.ee/9UImuZ1">LINEで友だち追加して相談</a>
+          <a class="tl" href="tel:08057468285"><small>本田</small>080-5746-8285</a>
+          <a class="tl" href="tel:07089311403"><small>森部</small>070-8931-1403</a>
+        </div>
+      </div>
+      <div class="biz2 rv" id="contact-biz">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="for">FOR BUSINESS</span>
+        <h3>法人のお客さま</h3>
+        <p>人材や事業に関するご相談、お取り引きについては、お電話でお問い合わせください。担当者が直接お話を伺います。</p>
+        <div class="acts">
+          <a class="tl" href="tel:08057468285"><small>本田（代表取締役）</small>080-5746-8285</a>
+          <a class="tl" href="tel:07089311403"><small>森部（取締役）</small>070-8931-1403</a>
+        </div>
+        <p style="font-size:13px">お電話に出られない場合は、折り返しご連絡いたします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="line" id="line">
   <div class="wrap linebox rv">
     <div class="lineic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#06C755"/><path d="M24 11c-8.3 0-15 5.4-15 12 0 5.9 5.3 10.8 12.4 11.8.5.1 1.1.3 1.3.7.1.4.1.9 0 1.3l-.2 1.3c-.1.4-.3 1.5 1.3.8s8.7-5.1 11.8-8.8C37.9 27.6 39 25.4 39 23c0-6.6-6.7-12-15-12z" fill="#fff"/><text x="24" y="27" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="9" fill="#06C755">LINE</text></svg></div>
@@ -711,10 +824,10 @@ section.hasbg>.wrap{position:relative;z-index:1}
 <footer class="ft">
   <div class="ftop">
     <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>CAREERS</small></span></a>
-    <nav aria-label="フッター"><a href="#message">Message<small>想い</small></a><a href="#vision">Vision<small>存在意義</small></a><a href="#top-message">Top Message<small>代表メッセージ</small></a><a href="#jobs">Jobs<small>仕事を知る</small></a><a href="#flow">Flow<small>応募の流れ</small></a><a href="#faq">FAQ<small>よくある質問</small></a><a href="#company">Company<small>会社情報</small></a><a href="#entry">Entry<small>エントリー</small></a></nav>
+    <nav aria-label="フッター"><a href="#message">Message<small>想い</small></a><a href="#vision">Vision<small>存在意義</small></a><a href="#top-message">Top Message<small>代表メッセージ</small></a><a href="#jobs">Jobs<small>仕事を知る</small></a><a href="#business">Business<small>事業内容</small></a><a href="#flow">Flow<small>応募の流れ</small></a><a href="#faq">FAQ<small>よくある質問</small></a><a href="#company">Company<small>会社情報</small></a><a href="#contact">Contact<small>お問い合わせ</small></a></nav>
   </div>
   <div class="ftbig" aria-hidden="true">SUNRISE</div>
-  <div class="fbot"><span>東京都墨田区太平4-12-3 401 TTプレイス錦糸町</span><small>© 2026 サンライズ株式会社</small></div>
+  <div class="fbot"><span>東京都墨田区太平4-12-3 401 TTプレイス錦糸町</span><span><a class="legal" href="privacy.html">プライバシーポリシー</a>　<small>© 2026 サンライズ株式会社</small></span></div>
 </footer>
 
 <script>
@@ -796,7 +909,7 @@ section.hasbg>.wrap{position:relative;z-index:1}
     hstage.style.setProperty('--e',ease(clamp(p/.3,0,1)).toFixed(3));
     const s=ease(clamp(p/.7,0,1));
     const sunH=hsun.offsetHeight;
-    const W=kvb.clientWidth,mob=W<720,y0=mob?H*.5-sunH/2:H*.56-sunH*.82,y1=H*(mob?.06:.02);
+    const W=kvb.clientWidth,mob=W<720,y0=mob?H*.26-sunH/2:H*.56-sunH*.82,y1=H*(mob?.06:.02);
     const x0=mob?0:W*.24,sx=lerp(x0,0,s);
     hsun.style.transform=`translate(${sx.toFixed(1)}px,${lerp(y0,y1,s).toFixed(1)}px) scale(${lerp(.82,.86,s).toFixed(3)})`;
     hglow.style.transform=`translate(${sx.toFixed(1)}px,${(lerp(y0,y1,s)+sunH/2).toFixed(1)}px)`;
@@ -836,12 +949,12 @@ section.hasbg>.wrap{position:relative;z-index:1}
 {
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-  const secs=[['message','MESSAGE'],['vision','VISION'],['top-message','TOP MESSAGE'],['jobs','JOBS'],['flow','FLOW'],['faq','FAQ'],['company','COMPANY'],['entry','ENTRY']].map(([id,l])=>[document.getElementById(id),l]).filter(s=>s[0]);
+  const secs=[['message','MESSAGE'],['vision','VISION'],['top-message','TOP MESSAGE'],['business','BUSINESS'],['jobs','JOBS'],['flow','FLOW'],['faq','FAQ'],['company','COMPANY'],['contact','CONTACT'],['entry','ENTRY']].map(([id,l])=>[document.getElementById(id),l]).filter(s=>s[0]);
   const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');document.body.appendChild(rail);
   const dots=document.createElement('nav');dots.className='dots';dots.setAttribute('aria-label','ページ内の位置');
   dots.innerHTML=secs.map(([el,l])=>`<a href="#${el.id}" aria-label="${l}"><span>${l}</span></a>`).join('');document.body.appendChild(dots);
   const da=[...dots.children];
-  const bgs=[['message','MESSAGE'],['top-message','FOUNDERS'],['flow','FLOW'],['faq','Q&A'],['company','SUNRISE']].map(([id,w])=>{const s=document.getElementById(id);if(!s)return null;s.classList.add('hasbg');const b=document.createElement('span');b.className='bgw';b.setAttribute('aria-hidden','true');b.textContent=w;s.prepend(b);return [s,b]}).filter(Boolean);
+  const bgs=[['message','MESSAGE'],['top-message','FOUNDERS'],['flow','FLOW'],['faq','Q&A'],['company','SUNRISE'],['business','BUSINESS'],['contact','CONTACT']].map(([id,w])=>{const s=document.getElementById(id);if(!s)return null;s.classList.add('hasbg');const b=document.createElement('span');b.className='bgw';b.setAttribute('aria-hidden','true');b.textContent=w;s.prepend(b);return [s,b]}).filter(Boolean);
   document.querySelectorAll('.flow li').forEach((li,i)=>li.dataset.n=String(i+1).padStart(2,'0'));
   const hp=document.getElementById('top'),hs=document.getElementById('hstage'),chips=document.getElementById('hchips'),meta=document.getElementById('hmeta');
   let cur=-1;
@@ -931,6 +1044,16 @@ section.hasbg>.wrap{position:relative;z-index:1}
   document.addEventListener('pointerleave',()=>{mx=my=-9999});
   document.addEventListener('visibilitychange',()=>{if(!on)return;if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(frame)});
   pcq.addEventListener('change',decide);rmq.addEventListener('change',decide);decide();
+}
+</script>
+<script>
+{
+  const fab=document.createElement('a');fab.className='fab';fab.href='#contact';fab.textContent='相談する';document.body.appendChild(fab);
+  const hc=document.getElementById('hcta'),ht=document.getElementById('ht1');
+  const tgt=['contact','line','entry'].map(id=>document.getElementById(id)).filter(Boolean);
+  const upd=()=>{const vis=tgt.some(el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});fab.classList.toggle('hide',vis||scrollY<innerHeight*.6);
+    const hp=document.getElementById('top');if(hc&&hp)hc.style.visibility=(-hp.getBoundingClientRect().top>(hp.offsetHeight-innerHeight)*.32)?'hidden':''};
+  addEventListener('scroll',upd,{passive:true});upd();
 }
 </script>
 </body>
