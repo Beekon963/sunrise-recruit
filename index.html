@@ -523,6 +523,15 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
 .manifesto h3{letter-spacing:.02em!important;font-size:clamp(26px,3.2vw,46px)!important;word-break:auto-phrase}
 @media(max-width:520px){.job .pic{aspect-ratio:16/7!important}}
 .facts dd.jp small{display:block;margin:8px 0 0;font-size:12px;color:var(--mute)}
+.ctel{margin-top:clamp(14px,2vw,24px);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px 28px;align-items:center;padding:clamp(20px,2.6vw,32px) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.ctel p{margin:0;font-size:14px;color:var(--mute);line-height:1.8}
+.ctel p b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.ctel a{display:grid;text-decoration:none;color:var(--acc);font:800 clamp(22px,2vw,28px)/1.2 Outfit,sans-serif}
+.ctel a small{font:700 12px "Zen Kaku Gothic New",sans-serif;color:var(--mute)}
+@media(max-width:820px){.ctel{grid-template-columns:minmax(0,1fr)}}
+.eacts{display:grid;gap:12px;justify-items:start}
+.pbtn.ghost2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.pbtn.ghost2 .ic{background:#fff;color:var(--dawn)}
 </style>
 </head>
 <body>
@@ -575,7 +584,7 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
       <svg class="hill" id="hl1" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C220 60 420 40 640 70S1000 0 1220 40 1400 20 1440 25V300H0Z" fill="var(--h1c)" opacity=".85"/></svg>
       <svg class="hill" id="hl2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C260 120 460 150 700 120S1100 100 1440 130V300H0Z" fill="var(--h2c)" opacity=".9"/></svg>
       <svg class="hill" id="hl3" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230C300 210 600 240 900 220S1300 205 1440 220V300H0Z" fill="var(--h3c)"/></svg>
-      <div class="hmeta" id="hmeta" aria-hidden="true"><span>SUNRISE Inc.</span><span>TOKYO, SUMIDA</span><span>EST. 2026</span></div>
+      <div class="hmeta" id="hmeta" aria-hidden="true"><span>SUNRISE Inc.</span><span>CAREER SITE</span></div>
       <span class="kvlab">CAREER SITE</span>
       <div class="kvtxt" id="ht1">
         <span class="big" aria-hidden="true"><span class="w">Rise</span> <span class="w acc">Together.</span></span>
@@ -591,17 +600,6 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
     </div>
   </div>
 </div>
-
-<section class="facts" aria-label="サンライズについて">
-  <div class="wrap">
-    <dl>
-      <div><dt>設立</dt><dd>2026<small>年12月</small></dd></div>
-      <div><dt>創業メンバー</dt><dd>2<small>名</small></dd></div>
-      <div><dt>経営に挑戦した年齢</dt><dd>23<small>歳</small></dd></div>
-      <div><dt>拠点</dt><dd class="jp">錦糸町<small>東京都墨田区</small></dd></div>
-    </dl>
-  </div>
-</section>
 
 <section id="message">
   <div class="wrap">
@@ -852,8 +850,6 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
         <p>お仕事のこと、これからのこと、どんなことでもご相談ください。LINEなら気軽にメッセージを送れます。</p>
         <div class="acts">
           <a class="linebtn" href="https://lin.ee/9UImuZ1">LINEで友だち追加して相談</a>
-          <a class="tl" href="tel:08057468285"><small>本田</small>080-5746-8285</a>
-          <a class="tl" href="tel:07089311403"><small>森部</small>070-8931-1403</a>
         </div>
       </div>
       <div class="biz2 rv" id="contact-biz">
@@ -861,12 +857,13 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
         <span class="for">FOR BUSINESS</span>
         <h3>法人のお客さま</h3>
         <p>人材や事業に関するご相談、お取り引きについては、お電話でお問い合わせください。担当者が直接お話を伺います。</p>
-        <div class="acts">
-          <a class="tl" href="tel:08057468285"><small>本田（代表取締役）</small>080-5746-8285</a>
-          <a class="tl" href="tel:07089311403"><small>森部（取締役）</small>070-8931-1403</a>
-        </div>
-        <p style="font-size:13px">お電話に出られない場合は、折り返しご連絡いたします。</p>
+        <a class="pbtn dark" href="#ctel" style="justify-self:start;margin-top:10px">電話でお問い合わせ<svg class="ic"><use href="#i-r"/></svg></a>
       </div>
+    </div>
+    <div class="ctel rv" id="ctel">
+      <p><b>お電話でのお問い合わせ</b>働きたい方も、法人のお客さまも、こちらの番号で受け付けています。出られない場合は、折り返しご連絡いたします。</p>
+      <a href="tel:08057468285"><small>本田（代表取締役）</small>080-5746-8285</a>
+      <a href="tel:07089311403"><small>森部（取締役）</small>070-8931-1403</a>
     </div>
   </div>
 </section>
@@ -886,7 +883,7 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
 <div class="cta" id="entry">
   <div class="ctabox rv">
     <div><span class="en">ENTRY</span><p>一緒に、昇っていきませんか。<br>やりたいことが決まっていなくても大丈夫です。</p></div>
-    <div class="tels"><small>お問い合わせはお電話で</small><a href="tel:08057468285"><svg class="ic"><use href="#i-tel"/></svg><span class="nm">本田</span>080-5746-8285</a><a href="tel:07089311403"><svg class="ic"><use href="#i-tel"/></svg><span class="nm">森部</span>070-8931-1403</a></div>
+    <div class="eacts"><a class="pbtn dark" href="https://lin.ee/9UImuZ1">LINEで相談する<svg class="ic"><use href="#i-r"/></svg></a><a class="pbtn ghost2" href="#contact">お問い合わせ<svg class="ic"><use href="#i-r"/></svg></a></div>
   </div>
 </div>
 
@@ -912,11 +909,11 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
     ['やりたいことが決まっていなくても応募できますか？','はい、大丈夫です。サンライズは、やりたいことを見つけていく途中の人のための場所です。面談で、あなたの考え方や今の気持ちを聞かせてください。'],
     ['未経験でも働けますか？','未経験からはじめられるお仕事もあります。どんな仕事が合うかは、面談で一緒に考えます。'],
     ['給与や勤務地などの条件はどこで確認できますか？','条件はお仕事ごとに異なるため、面談でお仕事をご紹介するときに詳しくご説明します。'],
-    ['問い合わせはどうすればいいですか？','お電話でお気軽にご連絡ください。本田（080-5746-8285）、森部（070-8931-1403）のどちらにお電話いただいても大丈夫です。']];
+    ['問い合わせはどうすればいいですか？','LINE、またはお問い合わせ欄のお電話から、お気軽にご連絡ください。']];
   document.getElementById('faqlist').innerHTML=faq.map(([q,a],i)=>`<details${i===0?' open':''}><summary><span class="q">Q</span>${q}<span class="pm" aria-hidden="true"></span></summary><div class="a"><b>A</b><p>${a}</p></div></details>`).join('');
 
   const tel=n=>`<a class="tel" href="tel:${n.replace(/-/g,'')}">${n}</a>`;
-  const co=[['会社名','サンライズ株式会社'],['所在地','東京都墨田区太平4-12-3 401 TTプレイス錦糸町'],['代表取締役','本田 唯翔'],['取締役','森部 太陽'],['設立','2026年12月'],['事業内容','人材紹介、人材教育'],['お問い合わせ','本田　'+tel('080-5746-8285')+'<br>森部　'+tel('070-8931-1403')]];
+  const co=[['会社名','サンライズ株式会社'],['所在地','東京都墨田区太平4-12-3 401 TTプレイス錦糸町'],['代表取締役','本田 唯翔'],['取締役','森部 太陽'],['設立','2026年12月'],['事業内容','人材紹介、人材教育']];
   document.getElementById('co').innerHTML=co.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
 
   const LINE_URL='https://lin.ee/9UImuZ1';
