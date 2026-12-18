@@ -304,6 +304,52 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .job .pic .ic{filter:drop-shadow(0 2px 10px rgba(160,50,110,.3))}
 .orb img{box-shadow:0 0 0 8px rgba(255,255,255,.6),0 30px 80px rgba(255,159,210,.3)}
 .faq{border-top-color:var(--line)}
+
+/* scroll hero */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--acc));transform-origin:left;transform:scaleX(0);z-index:60;pointer-events:none}
+.hp{position:relative;height:260vh}
+.hstage{position:sticky;top:72px;height:calc(100svh - 72px);padding:calc((1 - var(--e,0)) * clamp(8px,1.4vw,18px));padding-top:calc((1 - var(--e,0)) * 8px)}
+.hp .kvbox{height:100%;min-height:0;aspect-ratio:auto;border-radius:calc((1 - var(--e,0)) * clamp(20px,3vw,40px));overflow:hidden;position:relative;background:var(--s1)}
+.hp .sky{position:absolute;inset:0;width:100%;height:100%}
+#rib{will-change:transform}
+.glow{position:absolute;left:50%;top:0;width:140vmax;height:140vmax;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,200,230,.55) 22%,rgba(255,170,215,.18) 42%,transparent 62%);opacity:0;pointer-events:none;will-change:transform,opacity}
+.hsun{position:absolute;left:50%;top:0;width:clamp(150px,22vw,300px);aspect-ratio:1;translate:-50% 0;will-change:transform}
+.hsun img{width:100%;height:100%;border-radius:50%;display:block;box-shadow:0 0 0 8px rgba(255,255,255,.65),0 0 0 22px rgba(255,255,255,.22),0 30px 90px rgba(255,140,200,.45)}
+.hill{position:absolute;left:-2%;width:104%;bottom:0;height:42%;will-change:transform}
+#hl2{height:36%}
+#hl3{height:28%;bottom:-1px}
+.spark{position:absolute;inset:0;pointer-events:none}
+.spark i{position:absolute;bottom:-20px;width:var(--sz);height:var(--sz);border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 12px rgba(255,255,255,.9);animation:float var(--d) linear var(--dl) infinite;opacity:0}
+@keyframes float{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+.hp .kvtxt{position:absolute;left:clamp(20px,5vw,72px);right:clamp(20px,5vw,72px);bottom:clamp(30px,7vh,90px);z-index:3;will-change:transform,opacity}
+.hp .kvtxt .big{display:block;font:800 clamp(48px,9vw,140px)/.95 Outfit,sans-serif;letter-spacing:-.035em;color:var(--plum)}
+.hp .kvtxt .big .w{display:inline-block;color:var(--plum)}
+.hp .kvtxt .big .acc{color:var(--acc)}
+.hp .kvtxt h1{margin-top:clamp(12px,2vw,22px);font-size:clamp(22px,2.8vw,36px);line-height:1.4;color:var(--ink)}
+.kvtxt2{position:absolute;inset:0;display:grid;place-content:end center;padding-bottom:clamp(40px,12vh,130px)!important;text-align:center;z-index:3;opacity:0;pointer-events:none;padding:0 16px;will-change:transform,opacity}
+.kvtxt2 .en{font:800 clamp(14px,1.4vw,18px) Outfit,sans-serif;letter-spacing:.3em;color:var(--acc)}
+.kvtxt2 strong{display:block;margin-top:14px;font:900 clamp(40px,7vw,104px)/1.15 "Zen Kaku Gothic New",sans-serif;color:var(--plum);text-shadow:0 0 30px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8);word-break:auto-phrase}
+.scue{position:absolute;left:50%;bottom:14px;translate:-50% 0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 11px Outfit,sans-serif;letter-spacing:.3em;color:var(--plum)}
+.scue i{width:1px;height:44px;background:color-mix(in srgb,var(--plum) 25%,transparent);position:relative;overflow:hidden;order:2}
+.scue i::after{content:"";position:absolute;inset:0;background:var(--acc);animation:sdrop 1.8s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes sdrop{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(180deg,var(--s1),var(--s2));transition:transform .9s cubic-bezier(.8,0,.2,1)}
+.loader.out{transform:translateY(-100%)}
+.loader div{display:grid;justify-items:center;gap:14px}
+.loader img{width:110px;height:110px;border-radius:50%;animation:lpop .8s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 0 0 6px rgba(255,255,255,.7)}
+.loader span{font:800 15px Outfit,sans-serif;letter-spacing:.5em;color:var(--plum);animation:lfade .8s .2s both}
+@keyframes lpop{from{transform:scale(.4);opacity:0}}
+@keyframes lfade{from{opacity:0;transform:translateY(10px)}}
+/* split headings */
+.sh .en{display:inline-block;overflow:hidden;padding-bottom:.08em}
+.sh .en .ch{display:inline-block}
+.js .sh .en .ch{transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .sh.in .en .ch{transform:none}
+.sh .en .ch:first-child{color:var(--acc)}
+/* scroll fill text */
+.fill .fc{transition:opacity .25s}
+@media(max-width:720px){.hp{height:220vh}.hsun{width:120px}.hp .kvtxt .big{font-size:clamp(44px,13vw,64px)}}
+@media(prefers-reduced-motion:reduce){.hp{height:auto}.hstage{position:relative;top:0;height:min(80svh,720px)}.spark,.scue,.kvtxt2{display:none}.js .sh .en .ch{transform:none}}
 </style>
 </head>
 <body>
@@ -342,55 +388,40 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   </div>
 </header>
 
-<div class="kv" id="top">
-  <div class="kvbox">
-    <div class="slide on" aria-hidden="true">
-      <svg viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMid slice">
-        <rect width="1440" height="820" fill="var(--s1)"/><rect width="1440" height="820" fill="url(#rb)" opacity=".35"/>
-        <path d="M-40 200C240 110 420 300 700 210S1100 40 1500 130" fill="none" stroke="url(#rb)" stroke-width="90" stroke-linecap="round"/>
-        <clipPath id="kc"><circle cx="1120" cy="300" r="150"/></clipPath>
-        <circle cx="1120" cy="300" r="215" fill="#fff" opacity=".55"/>
-        <image href="logo.webp" x="970" y="150" width="300" height="300" clip-path="url(#kc)"/>
-        <path d="M0 600C220 540 420 520 640 550S1000 480 1220 520 1400 500 1440 505V820H0Z" fill="var(--h1c)" opacity=".85"/>
-        <path d="M0 680C260 630 460 660 700 630S1100 610 1440 640V820H0Z" fill="var(--h2c)" opacity=".9"/>
-        <path d="M0 740C300 720 600 750 900 730S1300 715 1440 730V820H0Z" fill="var(--h3c)"/>
+<div class="hp" id="top">
+  <div class="hstage" id="hstage">
+    <div class="kvbox" id="kvb">
+      <svg class="sky" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--s1)"/><stop offset="1" stop-color="var(--s2)"/></linearGradient></defs>
+        <rect width="1440" height="820" fill="url(#skyg)"/>
+        <g id="rib"><path d="M-80 210C220 110 420 320 720 220S1120 40 1560 140" fill="none" stroke="url(#rb)" stroke-width="96" stroke-linecap="round"/><path d="M-80 240C240 150 430 340 730 250S1130 80 1560 170" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M200 520C520 380 760 520 1040 420S1400 300 1600 340" fill="none" stroke="url(#rb)" stroke-width="60" stroke-linecap="round" opacity=".6"/></g>
       </svg>
+      <div class="glow" id="hglow" aria-hidden="true"></div>
+      <div class="hsun" id="hsun" aria-hidden="true"><img src="logo.webp" alt=""></div>
+      <div class="spark" id="spark" aria-hidden="true"></div>
+      <svg class="hill" id="hl1" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C220 60 420 40 640 70S1000 0 1220 40 1400 20 1440 25V300H0Z" fill="var(--h1c)" opacity=".85"/></svg>
+      <svg class="hill" id="hl2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C260 120 460 150 700 120S1100 100 1440 130V300H0Z" fill="var(--h2c)" opacity=".9"/></svg>
+      <svg class="hill" id="hl3" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230C300 210 600 240 900 220S1300 205 1440 220V300H0Z" fill="var(--h3c)"/></svg>
+      <span class="kvlab">CAREER SITE</span>
+      <div class="kvtxt" id="ht1">
+        <span class="big" aria-hidden="true"><span class="w">Rise</span> <span class="w acc">Together.</span></span>
+        <h1>やりたいことを、<br>見つけにいく場所。</h1>
+      </div>
+      <div class="kvtxt2" id="ht2" aria-hidden="true">
+        <span class="en">Sunrise &amp; You</span>
+        <strong>サンライズも、<br>自分も、昇る。</strong>
+      </div>
+      <div class="scue" id="scue"><i></i>SCROLL</div>
     </div>
-    <div class="slide" aria-hidden="true">
-      <svg viewBox="0 0 1440 820" preserveAspectRatio="xMaxYMid slice">
-        <rect width="1440" height="820" fill="var(--s2)"/>
-        <circle cx="1180" cy="200" r="120" fill="#fff" opacity=".9"/><circle cx="1180" cy="200" r="180" fill="#fff" opacity=".25"/>
-        <g fill="#fff" opacity=".92"><rect x="560" y="600" width="220" height="220" rx="18"/><rect x="780" y="480" width="220" height="340" rx="18"/><rect x="1000" y="360" width="220" height="460" rx="18"/><rect x="1220" y="240" width="260" height="580" rx="18"/></g>
-        <g fill="var(--h2c)" opacity=".5"><rect x="560" y="600" width="220" height="16"/><rect x="780" y="480" width="220" height="16"/><rect x="1000" y="360" width="220" height="16"/><rect x="1220" y="240" width="260" height="16"/></g>
-        <circle cx="1110" cy="320" r="26" fill="var(--h3c)"/><path d="M1110 346v60M1090 370l20-12 20 12M1110 406l-16 40M1110 406l16 40" stroke="var(--h3c)" stroke-width="12" stroke-linecap="round" fill="none"/>
-        <path d="M-40 520C200 440 380 560 600 480" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="60" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div class="slide" aria-hidden="true">
-      <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
-        <rect width="1440" height="820" fill="var(--s1)"/>
-        <g fill="none" stroke-linecap="round"><path d="M-60 700C300 520 520 760 860 560S1300 300 1520 360" stroke="url(#g2)" stroke-width="140" opacity=".75"/><path d="M-60 540C260 400 560 600 880 420S1320 160 1520 200" stroke="url(#g1)" stroke-width="90" opacity=".55"/><path d="M200 900C500 700 800 820 1100 620S1500 520 1600 540" stroke="url(#g4)" stroke-width="70" opacity=".4"/></g>
-        <g fill="#fff">
-          <circle cx="980" cy="230" r="70"/><circle cx="1150" cy="320" r="46" opacity=".8"/><circle cx="860" cy="360" r="32" opacity=".7"/><circle cx="1260" cy="170" r="24" opacity=".7"/>
-        </g>
-      </svg>
-    </div>
-    <span class="kvlab">CAREER SITE</span>
-    <div class="kvtxt">
-      <span class="big" aria-hidden="true">Rise <span>Together.</span></span>
-      <h1>やりたいことを、<br>見つけにいく場所。</h1>
-    </div>
-    <div class="kvctl"><span id="cnt">01 / 03</span><span class="bar"><i id="pbar"></i></span><button id="kvn" aria-label="次のビジュアル"><svg class="ic"><use href="#i-r"/></svg></button></div>
   </div>
 </div>
-<div class="scroll"><i></i>SCROLL</div>
 
 <section id="message">
   <div class="wrap">
     <div class="sh rv"><span class="en">Message</span><h2>私たちの想い</h2></div>
     <div class="manifesto">
       <div class="rv">
-        <h3>やりたいことが、<br>まだ決まっていなくても<em>大丈夫。</em></h3>
+        <h3 class="fill">やりたいことが、<br>まだ決まっていなくても<em>大丈夫。</em></h3>
         <p>サンライズは、あなたの考え方や今の気持ちに合ったお仕事を一緒に選び、働きながら一歩ずつ、本当にやりたい仕事を見つけていく場所です。サンライズも、あなたも、一緒に昇っていける場所にしましょう。</p>
       </div>
       <div class="orb rv" aria-hidden="true">
@@ -445,7 +476,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <section class="vision" id="vision">
   <div class="wrap">
     <div class="sh rv"><span class="en">Vision</span><h2>存在意義と経営思想</h2></div>
-    <p class="vlead rv">世間が決めた正解ではなく、<em>自分が望む人生</em>を選び、実現できる人を増やしたい。</p>
+    <p class="vlead rv fill">世間が決めた正解ではなく、<em>自分が望む人生</em>を選び、実現できる人を増やしたい。</p>
     <p class="vsub rv">社会の常識や周囲の価値観に縛られ、自分の可能性を十分に発揮できていない人に、人生を変えるきっかけを。そのために、人との出会い、仕事、教育、挑戦の機会を提供する会社として、サンライズを立ち上げました。</p>
 
     <article class="chap">
@@ -537,7 +568,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <div class="wrap">
     <div class="sh rv"><span class="en">Top Message</span><h2>代表メッセージ</h2></div>
     <div class="ceog">
-      <blockquote class="rv">やりたいことがなかった私たちが、出会いで自分の道を見つけた。</blockquote>
+      <blockquote class="rv fill">やりたいことがなかった私たちが、出会いで自分の道を見つけた。</blockquote>
       <div class="body rv">
         <p>私たち二人は、もともとやりたいことがありませんでした。</p>
         <p>本田は大学での幅広い出会いの中で。森部は通信のお仕事に入り、いろいろな職場の人と出会う中で。それぞれ価値観を広げることができました。いろいろな人と出会って自分の道が定まり、最終的に社長になるという道を選びました。</p>
@@ -644,13 +675,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   else document.getElementById('linebtn').addEventListener('click',e=>e.preventDefault());
 
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const slides=[...document.querySelectorAll('.slide')];
-  const cnt=document.getElementById('cnt'),pbar=document.getElementById('pbar');
-  let si=0,timer=null;
-  const show=i=>{si=(i+slides.length)%slides.length;slides.forEach((s,j)=>s.classList.toggle('on',j===si));cnt.textContent=`0${si+1} / 0${slides.length}`;pbar.classList.remove('run');void pbar.offsetWidth;if(!reduce)pbar.classList.add('run')};
-  const loop=()=>{clearInterval(timer);if(!reduce)timer=setInterval(()=>show(si+1),6000)};
-  document.getElementById('kvn').addEventListener('click',()=>{show(si+1);loop()});
-  show(0);loop();
 
   const pin=document.getElementById('pin'),stage=pin.querySelector('.stage');
   const words=[...pin.querySelectorAll('.pwords span')],items=[...pin.querySelectorAll('.pi')];
@@ -690,10 +714,48 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     const p=clamp((-r.top-innerHeight*.15)/((run-innerHeight*.3)||1),0,1);
     track.style.transform=`translateX(${(-over*p).toFixed(1)}px)`;
   };
+
+  const hp=document.getElementById('top'),hstage=document.getElementById('hstage');
+  const hsun=document.getElementById('hsun'),hglow=document.getElementById('hglow'),rib=document.getElementById('rib');
+  const hl=[1,2,3].map(n=>document.getElementById('hl'+n)),ht1=document.getElementById('ht1'),ht2=document.getElementById('ht2'),scue=document.getElementById('scue');
+  const kvb=document.getElementById('kvb');
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const sp=document.getElementById('spark');
+  if(!reduce){let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;sp.innerHTML=Array.from({length:22},()=>`<i style="left:${(rnd()*100).toFixed(1)}%;--sz:${(2+rnd()*5).toFixed(1)}px;--d:${(7+rnd()*9).toFixed(1)}s;--dl:${(-rnd()*14).toFixed(1)}s;--dx:${((rnd()-.5)*120).toFixed(0)}px"></i>`).join('')}
+  const hero=()=>{
+    const run=hp.offsetHeight-hstage.offsetHeight;
+    const p=reduce?0:clamp(-hp.getBoundingClientRect().top/(run||1),0,1);
+    const H=kvb.clientHeight;
+    hstage.style.setProperty('--e',ease(clamp(p/.3,0,1)).toFixed(3));
+    const s=ease(clamp(p/.7,0,1));
+    const sunH=hsun.offsetHeight;
+    const W=kvb.clientWidth,mob=W<720,y0=H*(mob?.5:.66)-sunH/2,y1=H*(mob?.06:.02);
+    const x0=mob?0:W*.24,sx=lerp(x0,0,s);
+    hsun.style.transform=`translate(${sx.toFixed(1)}px,${lerp(y0,y1,s).toFixed(1)}px) scale(${lerp(.82,.86,s).toFixed(3)})`;
+    hglow.style.transform=`translate(${sx.toFixed(1)}px,${(lerp(y0,y1,s)+sunH/2).toFixed(1)}px)`;
+    hglow.style.opacity=(s*.95).toFixed(3);
+    rib.style.transform=`translateX(${(-p*160).toFixed(1)}px)`;
+    hl.forEach((el,i)=>el.style.transform=`translateY(${(p*(40+i*70)).toFixed(1)}px)`);
+    const o1=1-clamp((p-.18)/.2,0,1);
+    ht1.style.opacity=o1.toFixed(3);ht1.style.transform=`translateY(${(-p*140).toFixed(1)}px)`;
+    const o2=clamp((p-.42)/.2,0,1);
+    ht2.style.opacity=o2.toFixed(3);ht2.style.transform=`translateY(${((1-o2)*40).toFixed(1)}px) scale(${lerp(.96,1,o2).toFixed(3)})`;
+    scue.style.opacity=(1-clamp(p/.1,0,1)).toFixed(3);
+  };
+  const prog=document.createElement('div');prog.className='prog';document.body.appendChild(prog);
+  const progress=()=>{const m=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${m>0?(scrollY/m).toFixed(4):0})`};
+  const fills=[...document.querySelectorAll('.fill')];
+  const splitText=el=>{[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{const s=document.createElement('span');s.className='fc';s.textContent=c;f.appendChild(s)});n.replaceWith(f)}else if(n.nodeType===1&&n.tagName!=='BR')splitText(n)})};
+  if(!reduce)fills.forEach(splitText);
+  const fill=()=>{if(reduce)return;fills.forEach(el=>{const r=el.getBoundingClientRect();const t=clamp((innerHeight*.9-r.top)/(innerHeight*.55),0,1);const cs=el.querySelectorAll('.fc');const n=Math.round(t*cs.length);cs.forEach((c,i)=>c.style.opacity=i<n?1:.18)})};
+  document.querySelectorAll('.sh .en').forEach(el=>{const t=el.textContent;el.setAttribute('aria-label',t);el.innerHTML=[...t].map((c,i)=>`<span class="ch" aria-hidden="true" style="transition-delay:${i*40}ms">${c===' '?'&nbsp;':c}</span>`).join('')});
+  if(!reduce&&!sessionStorageGet()){const ld=document.createElement('div');ld.className='loader';ld.innerHTML='<div><img src="logo.webp" alt=""><span>SUNRISE</span></div>';document.body.appendChild(ld);setTimeout(()=>ld.classList.add('out'),1100);setTimeout(()=>ld.remove(),2100);sessionStorageSet()}
+  function sessionStorageGet(){try{return sessionStorage.getItem('sr-intro')}catch(e){return null}}
+  function sessionStorageSet(){try{sessionStorage.setItem('sr-intro','1')}catch(e){}}
   let ticking=false;
-  const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{scene();slide();ticking=false})};
+  const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{hero();scene();slide();fill();progress();ticking=false})};
   addEventListener('scroll',onScroll,{passive:true});
-  const hro=new ResizeObserver(()=>{sizeHs();scene();slide()});hro.observe(document.body);
+  const hro=new ResizeObserver(()=>{sizeHs();hero();scene();slide();fill();progress()});hro.observe(document.body);
   sizeHs();scene();
 
   if('IntersectionObserver' in window&&!reduce){
