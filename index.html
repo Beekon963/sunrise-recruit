@@ -22,7 +22,7 @@
 </script>
 <meta name="claude:search" content="サンライズ株式会社の応募者向け採用サイト。やりたいことがまだ決まっていない人が、合った仕事を通して一歩ずつ本当にやりたい仕事を見つけていく、という考え方を伝える。大きな英字見出しと日本語の小見出し、切り替わるピンクの朝焼けのキービジュアル、想い、代表メッセージ、仕事を知る、応募の流れ、よくある質問、会社情報を順に読める。白とピンク基調の企業の採用サイトに近い。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
 /* VOICE occasion: a corporate recruit site, airy and confident, like a Japanese company's RECRUIT WEBSITE
    IDEA a sunrise told in chapters: each section opens with a big English word and a small Japanese label
@@ -350,7 +350,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .fill .fc{transition:opacity .25s}
 @media(max-width:720px){.hp{height:220vh}.hsun{width:120px}.hp .kvtxt .big{font-size:clamp(44px,13vw,64px)}}
 @media(prefers-reduced-motion:reduce){.hp{height:auto}.hstage{position:relative;top:0;height:min(80svh,720px)}.spark,.scue,.kvtxt2{display:none}.js .sh .en .ch{transform:none}}
-.ctabox .tels a .who,.tels a .who{flex:0 0 auto!important;width:auto!important;font:700 13px "Zen Kaku Gothic New",sans-serif;color:var(--mute);margin-right:8px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.7)}
+.ctabox .tels a .nm{flex:0 0 auto!important;width:auto!important;font:700 13px "Zen Kaku Gothic New",sans-serif;color:var(--mute);margin-right:8px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.7)}
 
 /* ===== PC enhancements ===== */
 .rail,.dots,.cur,.hchips,.hmeta{display:none}
@@ -464,6 +464,65 @@ section.hasbg>.wrap{position:relative;z-index:1}
 @media(max-width:720px){.hp .scue{display:none}}
 @media(max-width:720px){.fab{display:inline-flex;position:fixed;right:14px;bottom:14px;z-index:60;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:var(--acc);color:#fff;font:700 14px "Zen Kaku Gothic New",sans-serif;text-decoration:none;box-shadow:0 10px 26px rgba(220,60,150,.35);transition:opacity .3s,transform .3s}.fab.hide{opacity:0;transform:translateY(20px);pointer-events:none}}
 .ft .legal{color:var(--mute);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Art direction: Dawn Editorial ===== */
+:root{--dawn:#2a0e22;--dawn2:#4a1a3c;--rule:light-dark(rgba(75,42,66,.16),rgba(255,220,240,.16));--r1:6px;--r2:16px}
+body{font-feature-settings:"palt";letter-spacing:.03em}
+.mc,.manifesto h3,.vlead,.ceo blockquote,.hp .kvtxt h1,.ct h3,.ctabox p,.vision .finale strong{font-family:"Shippori Mincho B1","Zen Kaku Gothic New",serif!important;font-weight:800;letter-spacing:.06em}
+.hp .kvtxt h1{font-size:clamp(28px,3.6vw,52px);line-height:1.45}
+.hmeta{gap:0!important}
+.hmeta span{background:none!important;border:0!important;backdrop-filter:none!important;padding:0 14px 0 0!important;margin-right:14px;border-right:1px solid var(--rule)!important;color:var(--plum)!important;border-radius:0!important}
+.hmeta span:last-child{border-right:0!important}
+.hchips,.cur{display:none!important}
+.sh .tm{flex-basis:100%;display:flex;align-items:center;gap:10px;font:700 12px Outfit,sans-serif;letter-spacing:.24em;color:var(--acc);margin-bottom:2px}
+.sh .tm::after{content:"";width:48px;height:1px;background:currentColor;opacity:.5}
+/* facts strip */
+.facts{padding-block:clamp(40px,5vw,72px);border-bottom:1px solid var(--rule)}
+.facts dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts dl>div{padding:6px clamp(14px,2.4vw,36px);border-left:1px solid var(--rule)}
+.facts dl>div:first-child{border-left:0;padding-left:0}
+.facts dt{font:700 12px "Zen Kaku Gothic New",sans-serif;color:var(--mute);letter-spacing:.08em}
+.facts dd{margin:6px 0 0;font:800 clamp(40px,4.6vw,68px)/1 Outfit,sans-serif;color:var(--plum);letter-spacing:-.02em}
+.facts dd small{font:700 14px "Zen Kaku Gothic New",sans-serif;color:var(--ink);margin-left:6px;letter-spacing:.04em}
+.facts dd.jp{font:800 clamp(30px,3.4vw,48px)/1.1 "Shippori Mincho B1",serif}
+@media(max-width:720px){.facts dl{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}.facts dl>div:nth-child(3){border-left:0;padding-left:0}}
+/* calmer surfaces: rules instead of glass cards */
+.flow{gap:0!important}
+.flow li{background:transparent!important;border-radius:0!important;border-top:2px solid var(--plum);padding:22px clamp(14px,1.6vw,24px) 26px 0!important;box-shadow:none!important;transform:none!important}
+.flow li+li{padding-left:clamp(14px,1.6vw,24px)!important;border-left:1px solid var(--rule)}
+.flow li::after{display:none!important}
+.flow .n{font-size:15px!important;letter-spacing:.2em!important}
+@media(max-width:960px){.flow li+li{border-left:0;padding-left:0!important}}
+.faq summary .pm{border-radius:var(--r1)!important}
+.biz .next{border-radius:var(--r2)!important;backdrop-filter:none!important;background:light-dark(#fff,rgba(255,255,255,.04))!important;border:1px solid var(--rule)!important}
+.linebox{border-radius:var(--r2)!important;backdrop-filter:none!important;background:light-dark(#fff,rgba(255,255,255,.04))!important;border:1px solid var(--rule)!important;box-shadow:none!important}
+.ct>div{border-radius:var(--r2)!important}
+.ct .sun{display:none}
+.ct .you{background:light-dark(#fff,rgba(255,255,255,.04))!important;border:1px solid var(--rule)!important;backdrop-filter:none!important}
+.ct .biz2{background:var(--dawn)!important}
+.ct .tl{border-radius:var(--r1)!important}
+/* jobs: typographic tiles instead of clip-art icons */
+.job .pic{border-radius:var(--r2)!important;background:light-dark(#fff,rgba(255,255,255,.04));border:1px solid var(--rule)!important;place-items:stretch!important;transition:background .45s,border-color .45s}
+.job .pic>svg{display:none!important}
+.job .pic .jn{position:absolute;left:20px;top:16px;font:700 13px Outfit,sans-serif;letter-spacing:.2em;color:var(--acc)}
+.job .pic .je{position:absolute;left:16px;right:16px;bottom:8px;font:800 clamp(46px,5vw,76px)/1 Outfit,sans-serif;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.4px var(--plum);transition:color .45s,-webkit-text-stroke-color .45s}
+.job:hover .pic{background:var(--acc);border-color:var(--acc)!important}
+.job:hover .pic .je{color:#fff;-webkit-text-stroke-color:#fff}
+.job:hover .pic .jn{color:#fff}
+.job .pic .en{display:none}
+/* ENTRY: the one dark sunrise moment */
+.cta{padding-inline:max(2vw,10px)}
+.ctabox{background:radial-gradient(70% 90% at 80% 120%,rgba(255,150,170,.55),rgba(209,47,140,.25) 40%,transparent 70%),var(--dawn)!important;color:#fff!important;border:0!important;border-radius:var(--r2)!important;box-shadow:none!important}
+.ctabox .en{color:#fff!important;-webkit-text-stroke:0!important}
+.ctabox p{color:rgba(255,255,255,.9)!important}
+.ctabox .tm{display:block;font:700 12px Outfit,sans-serif;letter-spacing:.24em;color:#ffb3d9;margin-bottom:12px}
+.ctabox .tels small{color:rgba(255,255,255,.75)!important}
+.ctabox .tels a{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.25)!important;color:#fff!important;backdrop-filter:none!important;border-radius:var(--r1)!important}
+.ctabox .tels a .nm{background:rgba(255,255,255,.15)!important;color:#fff!important;border-radius:var(--r1)!important}
+.mq{backdrop-filter:none!important}
+.manifesto h3{letter-spacing:.02em!important;font-size:clamp(26px,3.2vw,46px)!important;word-break:auto-phrase}
+@media(max-width:520px){.job .pic{aspect-ratio:16/7!important}}
+.facts dd.jp small{display:block;margin:8px 0 0;font-size:12px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -516,8 +575,7 @@ section.hasbg>.wrap{position:relative;z-index:1}
       <svg class="hill" id="hl1" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120C220 60 420 40 640 70S1000 0 1220 40 1400 20 1440 25V300H0Z" fill="var(--h1c)" opacity=".85"/></svg>
       <svg class="hill" id="hl2" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C260 120 460 150 700 120S1100 100 1440 130V300H0Z" fill="var(--h2c)" opacity=".9"/></svg>
       <svg class="hill" id="hl3" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 230C300 210 600 240 900 220S1300 205 1440 220V300H0Z" fill="var(--h3c)"/></svg>
-      <div class="hmeta" id="hmeta" aria-hidden="true"><span>EST. 2026</span><span>TOKYO · SUMIDA</span><span>人材紹介・人材教育</span></div>
-      <div class="hchips" id="hchips" aria-hidden="true"><span style="--x:57%;--y:22%;--d:0s"><em>01</em><b>FIND</b><small>見つける</small></span><span style="--x:79%;--y:15%;--d:-2s"><em>02</em><b>LEARN</b><small>学ぶ</small></span><span style="--x:83%;--y:63%;--d:-4s"><em>03</em><b>RISE</b><small>昇る</small></span></div>
+      <div class="hmeta" id="hmeta" aria-hidden="true"><span>SUNRISE Inc.</span><span>TOKYO, SUMIDA</span><span>EST. 2026</span></div>
       <span class="kvlab">CAREER SITE</span>
       <div class="kvtxt" id="ht1">
         <span class="big" aria-hidden="true"><span class="w">Rise</span> <span class="w acc">Together.</span></span>
@@ -533,6 +591,17 @@ section.hasbg>.wrap{position:relative;z-index:1}
     </div>
   </div>
 </div>
+
+<section class="facts" aria-label="サンライズについて">
+  <div class="wrap">
+    <dl>
+      <div><dt>設立</dt><dd>2026<small>年12月</small></dd></div>
+      <div><dt>共同代表</dt><dd>2<small>名</small></dd></div>
+      <div><dt>経営に挑戦した年齢</dt><dd>23<small>歳</small></dd></div>
+      <div><dt>拠点</dt><dd class="jp">錦糸町<small>東京都墨田区</small></dd></div>
+    </dl>
+  </div>
+</section>
 
 <section id="message">
   <div class="wrap">
@@ -817,7 +886,7 @@ section.hasbg>.wrap{position:relative;z-index:1}
 <div class="cta" id="entry">
   <div class="ctabox rv">
     <div><span class="en">ENTRY</span><p>一緒に、昇っていきませんか。<br>やりたいことが決まっていなくても大丈夫です。</p></div>
-    <div class="tels"><small>お問い合わせはお電話で</small><a href="tel:08057468285"><svg class="ic"><use href="#i-tel"/></svg><span class="who">本田</span>080-5746-8285</a><a href="tel:07089311403"><svg class="ic"><use href="#i-tel"/></svg><span class="who">森部</span>070-8931-1403</a></div>
+    <div class="tels"><small>お問い合わせはお電話で</small><a href="tel:08057468285"><svg class="ic"><use href="#i-tel"/></svg><span class="nm">本田</span>080-5746-8285</a><a href="tel:07089311403"><svg class="ic"><use href="#i-tel"/></svg><span class="nm">森部</span>070-8931-1403</a></div>
   </div>
 </div>
 
@@ -957,30 +1026,17 @@ section.hasbg>.wrap{position:relative;z-index:1}
   const bgs=[['message','MESSAGE'],['top-message','FOUNDERS'],['flow','FLOW'],['faq','Q&A'],['company','SUNRISE'],['business','BUSINESS'],['contact','CONTACT']].map(([id,w])=>{const s=document.getElementById(id);if(!s)return null;s.classList.add('hasbg');const b=document.createElement('span');b.className='bgw';b.setAttribute('aria-hidden','true');b.textContent=w;s.prepend(b);return [s,b]}).filter(Boolean);
   document.querySelectorAll('.flow li').forEach((li,i)=>li.dataset.n=String(i+1).padStart(2,'0'));
   const hp=document.getElementById('top'),hs=document.getElementById('hstage'),chips=document.getElementById('hchips'),meta=document.getElementById('hmeta');
-  let cur=-1;
+  let cur=-1;const TM={"message": "04:30", "vision": "04:42", "top-message": "04:55", "business": "05:08", "jobs": "05:20", "flow": "05:31", "faq": "05:40", "company": "05:48", "contact": "05:55", "entry": "06:00"};
   const tick=()=>{
     let k=-1;secs.forEach(([el],i)=>{if(el.getBoundingClientRect().top<innerHeight*.45)k=i});
     if(k!==cur){cur=k;rail.style.opacity=k<0?0:1;dots.style.opacity=k<0?0:1;dots.style.pointerEvents=k<0?'none':'';da.forEach((a,i)=>a.classList.toggle('on',i===k));
-      rail.innerHTML=k<0?'SUNRISE CAREERS<i></i><b>00</b> / '+String(secs.length).padStart(2,'0'):'<b>'+String(k+1).padStart(2,'0')+'</b> / '+String(secs.length).padStart(2,'0')+'<i></i>'+secs[k][1]}
+      rail.innerHTML=k<0?'SUNRISE<i></i><b>AM 04:00</b>':'<b>AM '+(TM[secs[k][0].id]||'')+'</b><i></i>'+secs[k][1]}
     if(!reduce){bgs.forEach(([s,b])=>{const r=s.getBoundingClientRect();const t=clamp((innerHeight-r.top)/(innerHeight+r.height),0,1);b.style.transform=`translateX(${((.5-t)*22).toFixed(2)}vw)`})}
     if(hp&&hs){const run=hp.offsetHeight-hs.offsetHeight;const p=reduce?0:clamp(-hp.getBoundingClientRect().top/(run||1),0,1);const o=1-clamp((p-.1)/.2,0,1);
       if(chips){chips.style.opacity=o.toFixed(3);chips.style.transform=`translateY(${(-p*260).toFixed(1)}px)`}
       if(meta)meta.style.opacity=(1-clamp(p/.15,0,1)).toFixed(3)}
   };
   addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
-  if(!reduce&&matchMedia('(pointer:fine)').matches){
-    const c=document.createElement('div');c.className='cur';c.setAttribute('aria-hidden','true');document.body.appendChild(c);
-    let tx=0,ty=0,x=0,y=0,run=false;
-    const loop=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;c.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(loop);else run=false};
-    addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tx=e.clientX;ty=e.clientY;c.classList.add('show');c.classList.toggle('big',!!e.target.closest('a,button,summary,.job,.flow li'));if(!run){run=true;requestAnimationFrame(loop)}},{passive:true});
-    document.addEventListener('pointerleave',()=>c.classList.remove('show'));
-    document.querySelectorAll('.entry,.ctabox a,.linebox a,.tels a').forEach(el=>{
-      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.translate=`${((e.clientX-r.left-r.width/2)*.18).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*.25).toFixed(1)}px`});
-      el.addEventListener('pointerleave',()=>{el.style.translate=''});el.style.transition=(getComputedStyle(el).transition||'')+',translate .35s cubic-bezier(.2,.7,.2,1)'});
-    document.querySelectorAll('.job .pic').forEach(el=>{el.style.transition='transform .4s cubic-bezier(.2,.7,.2,1)';
-      el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${(dx*10).toFixed(2)}deg) rotateX(${(-dy*10).toFixed(2)}deg) scale(1.02)`});
-      el.addEventListener('pointerleave',()=>{el.style.transform=''})});
-  }
 }
 </script>
 <script>
@@ -1003,7 +1059,7 @@ section.hasbg>.wrap{position:relative;z-index:1}
   let parts=[];
   const rnd=(a,b)=>a+Math.random()*(b-a);
   const mk=(y)=>({x:rnd(0,W),y:y??rnd(0,H),s:rnd(4,16),v:rnd(.15,.55),ph:rnd(0,6.28),a:rnd(.45,1),k:Math.random()<.35});
-  const size=()=>{W=innerWidth;H=innerHeight;sw=Math.ceil(W/10);sh=Math.ceil(H/10);sky.width=sw;sky.height=sh;dust.width=W;dust.height=H;const n=Math.round(W*H/22000);while(parts.length<n)parts.push(mk());parts.length=n};
+  const size=()=>{W=innerWidth;H=innerHeight;sw=Math.ceil(W/10);sh=Math.ceil(H/10);sky.width=sw;sky.height=sh;dust.width=W;dust.height=H;const n=Math.round(W*H/42000);while(parts.length<n)parts.push(mk());parts.length=n};
   const frame=now=>{
     raf=requestAnimationFrame(frame);
     const t=(now-t0)/1000;
@@ -1054,6 +1110,13 @@ section.hasbg>.wrap{position:relative;z-index:1}
   const upd=()=>{const vis=tgt.some(el=>{const r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0});fab.classList.toggle('hide',vis||scrollY<innerHeight*.6);
     const hp=document.getElementById('top');if(hc&&hp)hc.style.visibility=(-hp.getBoundingClientRect().top>(hp.offsetHeight-innerHeight)*.32)?'hidden':''};
   addEventListener('scroll',upd,{passive:true});upd();
+}
+</script>
+<script>
+{
+  const T={"message": "04:30", "vision": "04:42", "top-message": "04:55", "business": "05:08", "jobs": "05:20", "flow": "05:31", "faq": "05:40", "company": "05:48", "contact": "05:55", "entry": "06:00"};
+  Object.entries(T).forEach(([id,t])=>{const s=document.getElementById(id);if(!s)return;const h=s.querySelector('.sh');const tm=document.createElement('span');tm.className='tm';tm.setAttribute('aria-hidden','true');tm.textContent='AM '+t;if(h)h.prepend(tm);else{const b=s.querySelector('.ctabox>div');if(b)b.prepend(tm)}});
+  document.querySelectorAll('#joblist .job').forEach((j,i)=>{const p=j.querySelector('.pic');const en=(p.querySelector('.en')||{}).textContent||'';p.insertAdjacentHTML('beforeend',`<span class="jn" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="je" aria-hidden="true">${en}</span>`)});
 }
 </script>
 </body>
