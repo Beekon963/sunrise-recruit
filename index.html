@@ -532,6 +532,24 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
 .eacts{display:grid;gap:12px;justify-items:start}
 .pbtn.ghost2{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
 .pbtn.ghost2 .ic{background:#fff;color:var(--dawn)}
+
+/* ===== Sunrise stripe identity + tategaki (inspired by Japanese graphic design) ===== */
+.dawnbar{display:grid;grid-template-rows:repeat(6,1fr);height:var(--bh,36px);width:100%;overflow:hidden}
+.dawnbar i{display:block;transform-origin:left;background:var(--c)}
+.dawnbar i:nth-child(1){--c:#4a1a3c}.dawnbar i:nth-child(2){--c:#8a1c62}.dawnbar i:nth-child(3){--c:#d12f8c}.dawnbar i:nth-child(4){--c:#fd57bb}.dawnbar i:nth-child(5){--c:#fdb7e9}.dawnbar i:nth-child(6){--c:#ffd9c7}
+.js .dawnbar i{transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.7,.1,1)}
+.js .dawnbar.on i{transform:none}
+.dawnbar i:nth-child(2){transition-delay:.06s}.dawnbar i:nth-child(3){transition-delay:.12s}.dawnbar i:nth-child(4){transition-delay:.18s}.dawnbar i:nth-child(5){transition-delay:.24s}.dawnbar i:nth-child(6){transition-delay:.3s}
+.dawnbar.top{--bh:24px}
+.ctabox{position:relative;overflow:hidden}
+.ctabox>.dawnbar{position:absolute;left:0;right:0;bottom:0;--bh:30px;grid-template-rows:repeat(6,1fr);transform:scaleY(-1)}
+.ctabox{padding-bottom:calc(clamp(32px,5vw,72px) + 30px)!important}
+.ft>.dawnbar{--bh:18px;margin:0 0 32px}
+@media(prefers-reduced-motion:reduce){.js .dawnbar i{transform:none;transition:none}}
+@media(min-width:961px){
+ .ceog{grid-template-columns:auto minmax(0,1fr)!important;gap:clamp(48px,7vw,120px)!important}
+ .ceo blockquote{writing-mode:vertical-rl;font-size:clamp(26px,2.2vw,34px)!important;line-height:1.75!important;letter-spacing:.14em!important;max-height:none;text-wrap:nowrap;padding-left:12px;border-left:1px solid var(--rule)}
+}
 </style>
 </head>
 <body>
@@ -601,6 +619,7 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
   </div>
 </div>
 
+<div class="dawnbar top" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section id="message">
   <div class="wrap">
     <div class="sh rv"><span class="en">Message</span><h2>私たちの想い</h2></div>
@@ -754,7 +773,7 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
   <div class="wrap">
     <div class="sh rv"><span class="en">Top Message</span><h2>代表メッセージ</h2></div>
     <div class="ceog">
-      <blockquote class="rv fill">やりたいことがなかった私たちが、出会いで自分の道を見つけた。</blockquote>
+      <blockquote class="rv fill">やりたいことがなかった私たちが、<br>出会いで自分の道を見つけた。</blockquote>
       <div class="body rv">
         <p>私たち二人は、もともとやりたいことがありませんでした。</p>
         <p>本田は大学での幅広い出会いの中で。森部は通信のお仕事に入り、いろいろな職場の人と出会う中で。それぞれ価値観を広げることができました。いろいろな人と出会って自分の道が定まり、最終的に社長になるという道を選びました。</p>
@@ -884,10 +903,12 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
   <div class="ctabox rv">
     <div><span class="en">ENTRY</span><p>一緒に、昇っていきませんか。<br>やりたいことが決まっていなくても大丈夫です。</p></div>
     <div class="eacts"><a class="pbtn dark" href="https://lin.ee/9UImuZ1">LINEで相談する<svg class="ic"><use href="#i-r"/></svg></a><a class="pbtn ghost2" href="#contact">お問い合わせ<svg class="ic"><use href="#i-r"/></svg></a></div>
+    <div class="dawnbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 </div>
 
 <footer class="ft">
+  <div class="dawnbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="ftop">
     <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>CAREERS</small></span></a>
     <nav aria-label="フッター"><a href="#message">Message<small>想い</small></a><a href="#vision">Vision<small>存在意義</small></a><a href="#top-message">Top Message<small>代表メッセージ</small></a><a href="#jobs">Jobs<small>仕事を知る</small></a><a href="#business">Business<small>事業内容</small></a><a href="#flow">Flow<small>応募の流れ</small></a><a href="#faq">FAQ<small>よくある質問</small></a><a href="#company">Company<small>会社情報</small></a><a href="#contact">Contact<small>お問い合わせ</small></a></nav>
@@ -1114,6 +1135,12 @@ body{font-feature-settings:"palt";letter-spacing:.03em}
   const T={"message": "04:30", "vision": "04:42", "top-message": "04:55", "business": "05:08", "jobs": "05:20", "flow": "05:31", "faq": "05:40", "company": "05:48", "contact": "05:55", "entry": "06:00"};
   Object.entries(T).forEach(([id,t])=>{const s=document.getElementById(id);if(!s)return;const h=s.querySelector('.sh');const tm=document.createElement('span');tm.className='tm';tm.setAttribute('aria-hidden','true');tm.textContent='AM '+t;if(h)h.prepend(tm);else{const b=s.querySelector('.ctabox>div');if(b)b.prepend(tm)}});
   document.querySelectorAll('#joblist .job').forEach((j,i)=>{const p=j.querySelector('.pic');const en=(p.querySelector('.en')||{}).textContent||'';p.insertAdjacentHTML('beforeend',`<span class="jn" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><span class="je" aria-hidden="true">${en}</span>`)});
+}
+</script>
+<script>
+{
+  const bars=document.querySelectorAll('.dawnbar');
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.4});bars.forEach(b=>io.observe(b))}else bars.forEach(b=>b.classList.add('on'));
 }
 </script>
 </body>
