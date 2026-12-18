@@ -20,7 +20,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"サンライズ株式会社","url":"https://beekon963.github.io/sunrise-recruit/","logo":"https://beekon963.github.io/sunrise-recruit/og.png","foundingDate":"2026-12","description":"人材紹介、人材教育","address":{"@type":"PostalAddress","addressCountry":"JP","addressRegion":"東京都","addressLocality":"墨田区","streetAddress":"太平4-12-3 401 TTプレイス錦糸町"},"telephone":["080-5746-8285","070-8931-1403"],"founder":[{"@type":"Person","name":"本田 唯翔"},{"@type":"Person","name":"森部 太陽"}],"sameAs":["https://lin.ee/9UImuZ1"]}
 </script>
-<meta name="claude:search" content="サンライズ株式会社の応募者向け採用サイト。やりたいことがまだ決まっていない人が、合った仕事を通して一歩ずつ本当にやりたい仕事を見つけていく、という考え方を伝える。大きな英字見出しと日本語の小見出し、切り替わるピンクの朝焼けのキービジュアル、想い、代表メッセージ、仕事を知る、応募の流れ、よくある質問、会社情報を順に読める。白とピンク基調の企業リクルートサイトに近い。">
+<meta name="claude:search" content="サンライズ株式会社の応募者向け採用サイト。やりたいことがまだ決まっていない人が、合った仕事を通して一歩ずつ本当にやりたい仕事を見つけていく、という考え方を伝える。大きな英字見出しと日本語の小見出し、切り替わるピンクの朝焼けのキービジュアル、想い、代表メッセージ、仕事を知る、応募の流れ、よくある質問、会社情報を順に読める。白とピンク基調の企業の採用サイトに近い。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap">
 <style>
@@ -283,15 +283,36 @@ footer{padding:36px max(5vw,16px);display:flex;gap:12px 32px;flex-wrap:wrap;just
 @media(max-width:720px){.hd nav a:not(.entry):not(.navline){display:none}.kvbox{height:auto;aspect-ratio:3/4;min-height:0}.kvlab{display:none}.kvctl{top:18px;bottom:auto;right:18px}.stairs{grid-template-columns:minmax(0,1fr);align-items:stretch}.step:nth-child(n){min-height:0;border-radius:24px}.walker,.base{display:none}.co{grid-template-columns:minmax(0,1fr)}.co dt{border-bottom:0;padding-bottom:0}}
 @media(max-width:520px){.jobs,.who,.flow{grid-template-columns:minmax(0,1fr)}.job .pic{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){.slide,.slide svg,.orb svg,.mq div,.scroll i::after,.kvctl .bar i.run{animation:none;transition:none}.js .rv{transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* glass theme: lighter pink, translucent panels */
+:root{--bg:light-dark(#fffafd,#1a0f18);--ink:light-dark(#4b2a42,#fbeef6);--mute:light-dark(#8a6c80,#d9bfcf);--line:light-dark(rgba(236,160,205,.35),rgba(255,180,220,.18));--card:light-dark(rgba(255,255,255,.55),rgba(40,20,34,.5));--soft:light-dark(rgba(255,238,247,.55),rgba(60,30,50,.45));--acc:light-dark(#e35fa6,#ff9ad0);--plum:light-dark(#a8457f,#ffd0ea);--gold:#ff9fd2;--s1:light-dark(#fffafd,#2a1626);--s2:light-dark(#fde8f4,#4a2240);--h1c:light-dark(#fde0f0,#6a2f5a);--h2c:light-dark(#fbc4e2,#844076);--h3c:light-dark(#f6a3d0,#a04f8e);--glass:light-dark(rgba(255,255,255,.5),rgba(40,20,34,.45));--gline:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12));--gshadow:0 10px 34px light-dark(rgba(227,95,166,.10),rgba(0,0,0,.3))}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 12% 18%,light-dark(rgba(255,182,220,.45),rgba(160,60,120,.25)),transparent 70%),radial-gradient(35% 32% at 88% 28%,light-dark(rgba(255,214,236,.65),rgba(120,50,100,.25)),transparent 70%),radial-gradient(45% 40% at 72% 88%,light-dark(rgba(250,195,228,.45),rgba(150,60,120,.2)),transparent 70%),radial-gradient(30% 30% at 18% 82%,light-dark(rgba(232,205,255,.35),rgba(110,70,150,.2)),transparent 70%)}
+.hd{background:var(--glass);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--gline)}
+.kvbox{border:1px solid var(--gline);box-shadow:var(--gshadow)}
+.flow li,.cycle li,.ladder li,.values div,.finale,.linebox,.faq details,.job .pic,.who li,.co{backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3)}
+.flow li,.cycle li,.ladder li,.values div,.finale,.linebox{background:var(--glass);border:1px solid var(--gline);box-shadow:var(--gshadow)}
+.linebox{padding:clamp(22px,3vw,36px);border-radius:28px;width:calc(100% - 2*max(5vw,16px));max-width:1140px;margin-inline:auto}
+.ladder li:last-child{background:linear-gradient(90deg,rgba(227,95,166,.85),rgba(255,159,210,.85));border-color:rgba(255,255,255,.6)}
+.ceo{background:linear-gradient(180deg,transparent,var(--soft) 20%,var(--soft) 80%,transparent)}
+.stage{background:color-mix(in srgb,var(--gold) calc(var(--p,0)*10%),light-dark(rgba(255,240,248,.7),rgba(40,20,34,.7)));backdrop-filter:blur(10px)}
+.mq{background:linear-gradient(90deg,light-dark(rgba(255,175,218,.55),rgba(160,60,120,.5)),light-dark(rgba(255,215,236,.55),rgba(120,50,100,.5)));color:var(--plum);border-block:1px solid var(--gline);backdrop-filter:blur(10px)}
+.mq span b{color:var(--acc)}
+.ctabox{background:linear-gradient(135deg,light-dark(rgba(246,150,200,.7),rgba(160,60,120,.6)),light-dark(rgba(255,196,228,.6),rgba(120,50,100,.55)) 60%,light-dark(rgba(255,232,245,.7),rgba(90,40,80,.55)));color:var(--plum);border:1px solid var(--gline);box-shadow:var(--gshadow);backdrop-filter:blur(16px)}
+.ctabox .tels a{background:var(--glass);border:1px solid var(--gline);backdrop-filter:blur(10px)}
+.job .pic{border:1px solid var(--gline)}
+.job .pic .en{text-shadow:0 1px 10px rgba(160,50,110,.35)}
+.job .pic .ic{filter:drop-shadow(0 2px 10px rgba(160,50,110,.3))}
+.orb img{box-shadow:0 0 0 8px rgba(255,255,255,.6),0 30px 80px rgba(255,159,210,.3)}
+.faq{border-top-color:var(--line)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <defs>
-  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd57bb"/><stop offset="1" stop-color="#d12f8c"/></linearGradient>
-  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdb7e9"/><stop offset="1" stop-color="#f57ac0"/></linearGradient>
-  <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d12f8c"/><stop offset="1" stop-color="#8a1c62"/></linearGradient>
-  <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f57ac0"/><stop offset="1" stop-color="#b3247a"/></linearGradient>
+  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbfe1"/><stop offset="1" stop-color="#f285c0"/></linearGradient>
+  <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe2f1"/><stop offset="1" stop-color="#f9b2d8"/></linearGradient>
+  <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7a0cf"/><stop offset="1" stop-color="#d672ad"/></linearGradient>
+  <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fcc6e3"/><stop offset="1" stop-color="#e88dc0"/></linearGradient>
   <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fd57bb" stop-opacity=".5"/><stop offset="1" stop-color="#fdb7e9" stop-opacity=".1"/></linearGradient>
  </defs>
  <symbol id="i-sales" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
@@ -306,7 +327,7 @@ footer{padding:36px max(5vw,16px);display:flex;gap:12px 32px;flex-wrap:wrap;just
 
 <header class="hd">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>RECRUIT</small></span></a>
+    <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>CAREERS</small></span></a>
     <nav aria-label="メイン">
       <a href="#message"><b>Message</b>想い</a>
       <a href="#vision"><b>Vision</b>存在意義</a>
@@ -354,7 +375,7 @@ footer{padding:36px max(5vw,16px);display:flex;gap:12px 32px;flex-wrap:wrap;just
         </g>
       </svg>
     </div>
-    <span class="kvlab">RECRUIT WEBSITE</span>
+    <span class="kvlab">CAREER SITE</span>
     <div class="kvtxt">
       <span class="big" aria-hidden="true">Rise <span>Together.</span></span>
       <h1>やりたいことを、<br>見つけにいく場所。</h1>
@@ -437,9 +458,9 @@ footer{padding:36px max(5vw,16px);display:flex;gap:12px 32px;flex-wrap:wrap;just
     </article>
 
     <article class="chap">
-      <div class="chead rv"><span class="no">02</span><h3>リクルートが存在する中で、なぜサンライズが必要なのか</h3></div>
+      <div class="chead rv"><span class="no">02</span><h3>すでに大きな会社がある中で、なぜサンライズが必要なのか</h3></div>
       <div class="cbody rv">
-        <p>リクルートと事業領域や理念が重なること自体は、問題ではないと考えています。</p>
+        <p>すでにある会社と事業領域や理念が重なること自体は、問題ではないと考えています。</p>
         <p class="key">私たちは、他社と違うことをするために会社をつくるのではなく、社会に存在する挑戦の機会を増やすために会社をつくる。</p>
         <p>同じ志を持つ企業が増えることで、今まで機会を得られなかった人にも、新しい可能性を届けることができます。</p>
         <p>既に素晴らしい企業が存在しているからこそ、私たちも同じ社会課題に向き合い、その解決に貢献したい。</p>
@@ -483,7 +504,7 @@ footer{padding:36px max(5vw,16px);display:flex;gap:12px 32px;flex-wrap:wrap;just
       <div class="cbody rv">
         <p>携帯販売、人材事業、BPO、営業代行、コンサルティングは、サンライズの最終目的ではありません。これらは、人材が成長するための環境であり、新しい挑戦を支えるための収益基盤です。</p>
         <ol class="cycle">
-          <li><span>RECRUIT</span>人材を採用し、教育する</li>
+          <li><span>JOIN</span>人材を採用し、教育する</li>
           <li><span>GROW</span>実務を通じて市場価値を高める</li>
           <li><span>FIND</span>多様な人や価値観と出会い、実現したいことを見つける</li>
           <li><span>START</span>事業性があれば、会社の資金・人材・人脈・経営ノウハウで新規事業に</li>
@@ -594,7 +615,7 @@ footer{padding:36px max(5vw,16px);display:flex;gap:12px 32px;flex-wrap:wrap;just
 </div>
 
 <footer>
-  <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>RECRUIT</small></span></a>
+  <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>CAREERS</small></span></a>
   <span>東京都墨田区太平4-12-3 401 TTプレイス錦糸町</span>
 </footer>
 
