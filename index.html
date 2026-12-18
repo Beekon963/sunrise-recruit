@@ -350,6 +350,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .fill .fc{transition:opacity .25s}
 @media(max-width:720px){.hp{height:220vh}.hsun{width:120px}.hp .kvtxt .big{font-size:clamp(44px,13vw,64px)}}
 @media(prefers-reduced-motion:reduce){.hp{height:auto}.hstage{position:relative;top:0;height:min(80svh,720px)}.spark,.scue,.kvtxt2{display:none}.js .sh .en .ch{transform:none}}
+.tels a .who{font:700 13px "Zen Kaku Gothic New",sans-serif;color:var(--mute);margin-right:8px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.7)}
 </style>
 </head>
 <body>
@@ -641,7 +642,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div class="cta" id="entry">
   <div class="ctabox rv">
     <div><span class="en">ENTRY</span><p>一緒に、昇っていきませんか。<br>やりたいことが決まっていなくても大丈夫です。</p></div>
-    <div class="tels"><small>お問い合わせはお電話で</small><a href="tel:08057468285"><svg class="ic"><use href="#i-tel"/></svg>080-5746-8285</a><a href="tel:07089311403"><svg class="ic"><use href="#i-tel"/></svg>070-8931-1403</a></div>
+    <div class="tels"><small>お問い合わせはお電話で</small><a href="tel:08057468285"><svg class="ic"><use href="#i-tel"/></svg><span class="who">本田</span>080-5746-8285</a><a href="tel:07089311403"><svg class="ic"><use href="#i-tel"/></svg><span class="who">森部</span>070-8931-1403</a></div>
   </div>
 </div>
 
@@ -663,11 +664,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     ['やりたいことが決まっていなくても応募できますか？','はい、大丈夫です。サンライズは、やりたいことを見つけていく途中の人のための場所です。面談で、あなたの考え方や今の気持ちを聞かせてください。'],
     ['未経験でも働けますか？','未経験からはじめられるお仕事もあります。どんな仕事が合うかは、面談で一緒に考えます。'],
     ['給与や勤務地などの条件はどこで確認できますか？','条件はお仕事ごとに異なるため、面談でお仕事をご紹介するときに詳しくご説明します。'],
-    ['問い合わせはどうすればいいですか？','お電話（080-5746-8285 または 070-8931-1403）でお気軽にご連絡ください。']];
+    ['問い合わせはどうすればいいですか？','お電話でお気軽にご連絡ください。本田（080-5746-8285）、森部（070-8931-1403）のどちらにお電話いただいても大丈夫です。']];
   document.getElementById('faqlist').innerHTML=faq.map(([q,a],i)=>`<details${i===0?' open':''}><summary><span class="q">Q</span>${q}<span class="pm" aria-hidden="true"></span></summary><div class="a"><b>A</b><p>${a}</p></div></details>`).join('');
 
   const tel=n=>`<a class="tel" href="tel:${n.replace(/-/g,'')}">${n}</a>`;
-  const co=[['会社名','サンライズ株式会社'],['所在地','東京都墨田区太平4-12-3 401 TTプレイス錦糸町'],['代表取締役','本田 唯翔'],['取締役','森部 太陽'],['設立','2026年12月'],['事業内容','人材紹介、人材教育'],['お問い合わせ',tel('080-5746-8285')+'<br>'+tel('070-8931-1403')]];
+  const co=[['会社名','サンライズ株式会社'],['所在地','東京都墨田区太平4-12-3 401 TTプレイス錦糸町'],['代表取締役','本田 唯翔'],['取締役','森部 太陽'],['設立','2026年12月'],['事業内容','人材紹介、人材教育'],['お問い合わせ','本田　'+tel('080-5746-8285')+'<br>森部　'+tel('070-8931-1403')]];
   document.getElementById('co').innerHTML=co.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
 
   const LINE_URL='https://lin.ee/9UImuZ1';
