@@ -173,6 +173,42 @@ section{padding-block:clamp(64px,9vw,140px)}
 .linebtn[aria-disabled=true]{opacity:.5;cursor:default;box-shadow:none;transform:none}
 .lineact small{font-size:13px;color:var(--mute)}
 @media(max-width:800px){.linebox{grid-template-columns:auto minmax(0,1fr)}.lineact{grid-column:1/-1;justify-items:stretch}.linebtn{width:100%}}
+@media(max-width:1240px){.hd nav{gap:4px 14px}.hd nav a b{font-size:14px}.hd nav a{font-size:12px}.hd nav a.entry{padding:0 18px}}
+@media(max-width:1060px){.hd nav a:not(.entry){display:none}}
+h1,h2,h3,.vlead,.key,.finale p,.finale strong,blockquote{word-break:auto-phrase}
+/* vision */
+.vision{background:var(--bg)}
+.vlead{font:900 clamp(26px,3.6vw,46px)/1.5 "Zen Kaku Gothic New",sans-serif;color:var(--ink);text-wrap:balance;max-width:22em;margin:0}
+.vlead em{font-style:normal;color:var(--acc)}
+.vsub{margin:20px 0 0;font-size:17px;color:var(--mute);max-width:40em}
+.chap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.chap:first-of-type{margin-top:clamp(40px,6vw,80px)}
+.chead{position:sticky;top:100px;align-self:start}
+.chead .no{display:block;font:800 clamp(56px,7vw,96px)/1 Outfit,sans-serif;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px var(--acc)}
+.chead h3{margin-top:12px;font-size:clamp(22px,2.4vw,30px);line-height:1.45;color:var(--plum);text-wrap:balance}
+.cbody p{margin:0 0 1.1em;font-size:17px}
+.cbody p.key{font:900 clamp(20px,2.2vw,26px)/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--ink)}
+.ladder{list-style:none;margin:8px 0 28px;padding:0;display:grid;gap:8px}
+.ladder li{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:14px;padding:12px 16px;font-weight:700;margin-left:calc(var(--i)*clamp(10px,2.4vw,28px))}
+.ladder li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc);flex:none;opacity:calc(.35 + var(--i)*.13)}
+.ladder li:last-child{background:linear-gradient(90deg,var(--acc),var(--gold));color:#fff}
+.ladder li:last-child::before{background:#fff;opacity:1}
+.values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 24px}
+.values div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:grid;gap:6px;transition:transform .25s,box-shadow .25s}
+.values div:hover{transform:translateY(-3px);box-shadow:0 12px 26px color-mix(in srgb,var(--acc) 14%,transparent)}
+.values b{font:800 13px Outfit,sans-serif;color:var(--acc);letter-spacing:.08em}
+.values span{font-weight:700;font-size:16px;line-height:1.6}
+.cycle{list-style:none;margin:8px 0 12px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 14px;counter-reset:c}
+.cycle li{position:relative;background:var(--soft);border-radius:18px;padding:16px;font-weight:700;font-size:15.5px;line-height:1.6;min-height:96px}
+.cycle li span{display:block;font:800 13px Outfit,sans-serif;color:var(--acc);letter-spacing:.08em;margin-bottom:4px}
+.cycle li:not(:nth-child(3n))::after{content:"";position:absolute;right:-12px;top:50%;width:9px;height:9px;border-top:2.5px solid var(--gold);border-right:2.5px solid var(--gold);rotate:45deg;translate:0 -50%}
+.loop{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--acc);margin:0 0 24px}
+.loop svg{width:26px;height:26px;animation:spin 6s linear infinite}
+.finale{margin-top:clamp(40px,6vw,80px);border-radius:clamp(20px,3vw,40px);background:linear-gradient(160deg,var(--s1),var(--s2));padding:clamp(40px,7vw,100px) max(5vw,20px);text-align:center}
+.finale p{margin:0;font:900 clamp(22px,3vw,36px)/1.7 "Zen Kaku Gothic New",sans-serif;color:var(--plum)}
+.finale strong{display:block;margin-top:clamp(18px,3vw,32px);font:900 clamp(34px,6vw,76px)/1.25 "Zen Kaku Gothic New",sans-serif;color:var(--acc);text-wrap:balance}
+@media(max-width:820px){.chap{grid-template-columns:minmax(0,1fr)}.chead{position:static}.values{grid-template-columns:minmax(0,1fr)}.cycle{grid-template-columns:minmax(0,1fr)}.cycle li::after{display:none}.cycle li{min-height:0}}
+@media(prefers-reduced-motion:reduce){.loop svg{animation:none}}
 /* marquee */
 .mq{overflow:hidden;padding-block:clamp(20px,3vw,36px);background:var(--acc);color:#fff}
 .mq div{display:flex;width:max-content;animation:mq 30s linear infinite}
@@ -273,6 +309,7 @@ footer{padding:36px max(5vw,16px);display:flex;gap:12px 32px;flex-wrap:wrap;just
     <a class="brand" href="#top"><img src="logo.webp" alt=""><span>サンライズ株式会社<small>RECRUIT</small></span></a>
     <nav aria-label="メイン">
       <a href="#message"><b>Message</b>想い</a>
+      <a href="#vision"><b>Vision</b>存在意義</a>
       <a href="#top-message"><b>Top Message</b>代表メッセージ</a>
       <a href="#jobs"><b>Jobs</b>仕事を知る</a>
       <a href="#flow"><b>Flow</b>応募の流れ</a>
@@ -383,6 +420,95 @@ footer{padding:36px max(5vw,16px);display:flex;gap:12px 32px;flex-wrap:wrap;just
     </div>
   </div>
 </div>
+
+<section class="vision" id="vision">
+  <div class="wrap">
+    <div class="sh rv"><span class="en">Vision</span><h2>存在意義と経営思想</h2></div>
+    <p class="vlead rv">世間が決めた正解ではなく、<em>自分が望む人生</em>を選び、実現できる人を増やしたい。</p>
+    <p class="vsub rv">社会の常識や周囲の価値観に縛られ、自分の可能性を十分に発揮できていない人に、人生を変えるきっかけを。そのために、人との出会い、仕事、教育、挑戦の機会を提供する会社として、サンライズを立ち上げました。</p>
+
+    <article class="chap">
+      <div class="chead rv"><span class="no">01</span><h3>なぜサンライズを立ち上げるのか</h3></div>
+      <div class="cbody rv">
+        <p>私たちは、社会の常識や周囲の価値観に縛られ、自分の可能性を十分に発揮できていない人に、人生を変えるきっかけを提供したい。</p>
+        <p>世間が決めた正解を生きるのではなく、自分自身が望む人生を選択し、それを実現できる人を増やしたいと考えています。</p>
+        <p>そのために、人との出会い、仕事、教育、挑戦の機会を提供する会社として、サンライズを立ち上げました。</p>
+      </div>
+    </article>
+
+    <article class="chap">
+      <div class="chead rv"><span class="no">02</span><h3>リクルートが存在する中で、なぜサンライズが必要なのか</h3></div>
+      <div class="cbody rv">
+        <p>リクルートと事業領域や理念が重なること自体は、問題ではないと考えています。</p>
+        <p class="key">私たちは、他社と違うことをするために会社をつくるのではなく、社会に存在する挑戦の機会を増やすために会社をつくる。</p>
+        <p>同じ志を持つ企業が増えることで、今まで機会を得られなかった人にも、新しい可能性を届けることができます。</p>
+        <p>既に素晴らしい企業が存在しているからこそ、私たちも同じ社会課題に向き合い、その解決に貢献したい。</p>
+      </div>
+    </article>
+
+    <article class="chap">
+      <div class="chead rv"><span class="no">03</span><h3>23歳の私たちだからこそ提供できる価値</h3></div>
+      <div class="cbody rv">
+        <p>私たち自身が23歳で経営に挑戦しているからこそ、年齢や学歴、社会人経験によって、人の可能性を制限したくない。</p>
+        <p>同世代が抱える将来への不安や、やりたいことが見つからない悩みに対して、近い目線で向き合うことができます。</p>
+        <p>また、これから成長する会社だからこそ、新しい役職や事業、経営ポジションをメンバーと一緒につくることができます。</p>
+        <p class="key">完成された会社に入るのではなく、会社を完成させていく側に立てること。</p>
+        <p>そこに、創業期のサンライズだからこそ提供できる挑戦の機会があります。</p>
+      </div>
+    </article>
+
+    <article class="chap">
+      <div class="chead rv"><span class="no">04</span><h3>雇われる側から、事業をつくる側へ</h3></div>
+      <div class="cbody rv">
+        <p>サンライズが提供したいのは、給与が上がることや、役職が上がることだけではありません。仕事を通じて能力を身につけ、自分のやりたいことを見つけ、そのやりたいことを事業として実現できる環境をつくりたい。</p>
+        <p>現場スタッフから、新しく生まれた会社の代表や株主まで目指せる仕組みをつくります。</p>
+        <ol class="ladder" aria-label="目指せるステップ">
+          <li style="--i:0">現場スタッフ</li><li style="--i:1">営業職</li><li style="--i:2">リーダー</li><li style="--i:3">事業責任者</li><li style="--i:4">役員</li><li style="--i:5">新しく生まれた会社の代表・株主</li>
+        </ol>
+        <p>そして、肩書だけではなく、経営に携わることで得られる本質的な価値も還元していきたい。</p>
+        <div class="values">
+          <div><b>AUTHORITY</b><span>自分の意思で事業を動かせる権限</span></div>
+          <div><b>REWARD</b><span>事業の成長に応じた経済的な報酬</span></div>
+          <div><b>EXPERIENCE</b><span>経営者としての経験と市場価値</span></div>
+          <div><b>NETWORK</b><span>多様な業界や経営者との人脈</span></div>
+          <div><b>EQUITY</b><span>株式保有による企業価値向上の恩恵</span></div>
+          <div><b>VISION</b><span>自分自身の理想を実現できる環境</span></div>
+        </div>
+        <p class="key">一部の人だけが得られると思われていた経営への挑戦機会を、より多くの人に広げていく。</p>
+      </div>
+    </article>
+
+    <article class="chap">
+      <div class="chead rv"><span class="no">05</span><h3>人材の成長から、新しい事業を生み出す</h3></div>
+      <div class="cbody rv">
+        <p>携帯販売、人材事業、BPO、営業代行、コンサルティングは、サンライズの最終目的ではありません。これらは、人材が成長するための環境であり、新しい挑戦を支えるための収益基盤です。</p>
+        <ol class="cycle">
+          <li><span>RECRUIT</span>人材を採用し、教育する</li>
+          <li><span>GROW</span>実務を通じて市場価値を高める</li>
+          <li><span>FIND</span>多様な人や価値観と出会い、実現したいことを見つける</li>
+          <li><span>START</span>事業性があれば、会社の資金・人材・人脈・経営ノウハウで新規事業に</li>
+          <li><span>CREATE</span>新しい雇用、役職、挑戦の機会が生まれる</li>
+          <li><span>RISE</span>会社の成長と個人の成長が連動していく</li>
+        </ol>
+        <p class="loop"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>この循環を、くり返していく。</p>
+      </div>
+    </article>
+
+    <article class="chap">
+      <div class="chead rv"><span class="no">06</span><h3>サンライズが目指す未来</h3></div>
+      <div class="cbody rv">
+        <p class="key">単なる人材会社ではなく、人の可能性を起点に、新しい事業を生み出し続ける会社へ。</p>
+        <p>私たちだけが成功するのではなく、私たちと出会った人にも、経済力、影響力、人脈、挑戦の機会を広げていきたい。</p>
+        <p>そして、その人たちがさらに別の誰かの可能性を広げていく。そうした連鎖を生み出すことで、自分の人生を自分の意思で選択できる人を増やしていきます。</p>
+      </div>
+    </article>
+
+    <div class="finale rv">
+      <p>会社が成長することで、人が成長する。<br>人が成長することで、会社が成長する。</p>
+      <strong>サンライズも、自分も昇る。</strong>
+    </div>
+  </div>
+</section>
 
 <div class="mq" aria-hidden="true"><div><span>SUNRISE <b>—</b> RISE TOGETHER <b>—</b> FIND YOUR WAY <b>—</b></span><span>SUNRISE <b>—</b> RISE TOGETHER <b>—</b> FIND YOUR WAY <b>—</b></span></div></div>
 
